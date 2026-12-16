@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GO Core</title>
+  <link rel="stylesheet" href="style.css?v=f781e6a46983">
+  <script type="module" src="app.js?v=f781e6a46983"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="subtitle"></p>
+    <button id="lang" type="button" aria-label="Language">EN</button>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color"></span>
+        <select id="color"><option value="1" data-t="black"></option><option value="2" data-t="white"></option></select>
+      </label>
+      <label><span data-t="level"></span>
+        <select id="level">
+          <option value="25" data-t="easy"></option>
+          <option value="150" data-t="medium"></option>
+          <option value="800" data-t="hard"></option>
+        </select>
+      </label>
+      <button id="new" type="button" data-t="newGame"></button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass"></button>
+      <button id="resign" type="button" data-t="resign"></button>
+      <button id="count" type="button" data-t="count" hidden></button>
+      <button id="retry" type="button" data-t="retry" hidden></button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="detail"></p>
+  </main>
+</body>
+</html>
