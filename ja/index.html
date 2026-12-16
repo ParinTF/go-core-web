@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIと9路盤の囲碁を無料で対局 · GO Core</title>
+  <meta name="description" content="ブラウザでGO Core AIと9路盤の囲碁を無料で対局できます。登録不要、スマホとパソコンに対応。難易度（やさしい・ふつう・むずかしい）とコミを選べます。">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/ja/">
+  <meta property="og:title" content="AIと9路盤の囲碁を無料で · GO Core">
+  <meta property="og:description" content="ゼロから学習した囲碁AIと9路盤で対局。ブラウザで無料、登録不要。">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/ja/", "description": "ゼロから学習した囲碁AIと9路盤で対局。ブラウザで無料、登録不要。", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">GO Coreと囲碁を打つ</h1>
+    <p class="sub" data-t="subtitle">9路盤 · 面積計算（Tromp-Taylor） · コミは新しい対局から反映</p>
+    <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/" selected>日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color">あなたの色</span>
+        <select id="color"><option value="1" data-t="black">黒（先番）</option><option value="2" data-t="white">白</option></select>
+      </label>
+      <label><span data-t="level">難易度</span>
+        <select id="level">
+          <option value="25" data-t="easy">やさしい</option>
+          <option value="150" data-t="medium">ふつう</option>
+          <option value="800" data-t="hard">むずかしい</option>
+        </select>
+      </label>
+      <label>komi
+        <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
+      </label>
+      <button id="new" type="button" data-t="newGame">新しい対局</button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass">パス</button>
+      <button id="resign" type="button" data-t="resign">投了</button>
+      <button id="count" type="button" data-t="count" hidden>計算する</button>
+      <button id="retry" type="button" data-t="retry" hidden>再試行</button>
+    </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">終局した対局を送信してAIの学習に協力する（個人情報なし）</span></label>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
+    <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">囲碁とは</h2>
+      <p data-t="about1">囲碁は、二人が交互に黒と白の石を盤上に置き、相手より多くの地を囲むことを目指すボードゲームです。このページでは、9路盤でGO Coreと無料で対局できます。登録もインストールも不要で、パソコンでもスマホでも遊べます。</p>
+      <h2 data-t="howTitle">遊び方</h2>
+      <p data-t="how1">盤上の交点をクリックして石を置きます。呼吸点（ダメ）がなくなった石や石のグループは取られます。良い手がないときはパスし、両者が続けてパスすると終局です。死に石の候補が表示されるので、計算の前に修正できます。数え方は面積計算（Tromp-Taylor）で、後手の白にはコミ6.5目または7.5目が与えられます。</p>
+      <h2 data-t="botTitle">GO Coreについて</h2>
+      <p data-t="bot1">GO Coreは自己対局によってゼロから学習した囲碁AIです。ニューラルネットワークとモンテカルロ木探索（MCTS）を組み合わせ、WebAssemblyによってあなたのブラウザの中で計算するため、サーバーは不要です。難易度と黒番・白番を選べます。</p>
+    </section>
+  </main>
+</body>
+</html>

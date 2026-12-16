@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Играть в го 9×9 с ИИ бесплатно · GO Core</title>
+  <meta name="description" content="Играйте в го (бадук, вэйци) на доске 9×9 против ИИ GO Core бесплатно в браузере. Без регистрации, на телефоне и компьютере. Выбирайте уровень сложности и коми.">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/ru/">
+  <meta property="og:title" content="Играть в го 9×9 с ИИ бесплатно · GO Core">
+  <meta property="og:description" content="Го 9×9 против бота, обученного с нуля. Бесплатно в браузере, без регистрации.">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/ru/", "description": "Го 9×9 против бота, обученного с нуля. Бесплатно в браузере, без регистрации.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "ru", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">Играть в го с GO Core</h1>
+    <p class="sub" data-t="subtitle">Доска 9×9 · подсчёт по площади (Tromp-Taylor) · коми действует с новой партии</p>
+    <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/" selected>Русский</option><option value="vi/">Tiếng Việt</option></select>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color">Ваш цвет</span>
+        <select id="color"><option value="1" data-t="black">Чёрные (ходят первыми)</option><option value="2" data-t="white">Белые</option></select>
+      </label>
+      <label><span data-t="level">Уровень</span>
+        <select id="level">
+          <option value="25" data-t="easy">Лёгкий</option>
+          <option value="150" data-t="medium">Средний</option>
+          <option value="800" data-t="hard">Сложный</option>
+        </select>
+      </label>
+      <label>komi
+        <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
+      </label>
+      <button id="new" type="button" data-t="newGame">Новая партия</button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass">Пас</button>
+      <button id="resign" type="button" data-t="resign">Сдаться</button>
+      <button id="count" type="button" data-t="count" hidden>Подсчитать очки</button>
+      <button id="retry" type="button" data-t="retry" hidden>Повторить</button>
+    </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">Отправлять завершённые партии, чтобы помочь обучить бота (без личных данных)</span></label>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
+    <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">Что такое го?</h2>
+      <p data-t="about1">Го (бадук, вэйци) — настольная игра, в которой двое игроков по очереди ставят чёрные и белые камни, стараясь окружить больше территории, чем соперник. На этой странице можно бесплатно сыграть в го на доске 9×9 против GO Core: без регистрации и установки, на компьютере или телефоне.</p>
+      <h2 data-t="howTitle">Как играть</h2>
+      <p data-t="how1">Нажмите на пересечение линий, чтобы поставить камень. Камень или группа без свободных пунктов рядом (дамэ) снимается с доски. Пасуйте, если нет хорошего хода; два паса подряд завершают партию. Страница предлагает мёртвые камни, и вы можете исправить это перед подсчётом. Подсчёт ведётся по площади (Tromp-Taylor), белые получают коми 6,5 или 7,5 очка за второй ход.</p>
+      <h2 data-t="botTitle">О боте GO Core</h2>
+      <p data-t="bot1">GO Core — бот для го, обученный с нуля игрой против самого себя. Он сочетает нейронную сеть с поиском по дереву Монте-Карло (MCTS) и считает прямо в вашем браузере через WebAssembly, без сервера. Выберите лёгкий, средний или сложный уровень и играйте чёрными или белыми.</p>
+    </section>
+  </main>
+</body>
+</html>

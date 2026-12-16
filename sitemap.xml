@@ -1,4 +1,168 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://parintf.github.io/go-core-web/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://parintf.github.io/go-core-web/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/en/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/es/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/de/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
+  <url>
+    <loc>https://parintf.github.io/go-core-web/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/"/>
+  </url>
 </urlset>

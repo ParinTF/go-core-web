@@ -6,6 +6,18 @@
   <title>เล่นหมากล้อม (โกะ) 9×9 กับ AI ฟรี · GO Core</title>
   <meta name="description" content="เล่นหมากล้อม (โกะ, Go, Baduk) กระดาน 9×9 กับบอท AI GO Core ฟรี ไม่ต้องสมัคร เล่นได้บนมือถือและคอมพิวเตอร์ เลือกระดับง่าย กลาง ยาก และ komi ได้">
   <link rel="canonical" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2f6f4f">
   <meta property="og:type" content="website">
@@ -16,17 +28,16 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="th_TH">
-  <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/", "description": "Play 9x9 Go (หมากล้อม, Baduk, Weiqi) against an AI trained from scratch, free in the browser.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": ["th", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "THB"}}</script>
-  <link rel="stylesheet" href="style.css?v=260f6a7dac48">
-  <script type="module" src="app.js?v=260f6a7dac48"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/", "description": "หมากล้อม (โกะ) 9×9 กับบอทที่ฝึกจากศูนย์ เล่นฟรีในเบราว์เซอร์ ไม่ต้องสมัคร", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "th", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">เล่นหมากล้อมกับ GO Core</h1>
     <p class="sub" data-t="subtitle">กระดาน 9×9 · นับแบบพื้นที่ (Tromp-Taylor) · komi มีผลเมื่อกดเริ่มใหม่</p>
-    <button id="lang" type="button" aria-label="Language">EN</button>
+    <select id="lang" aria-label="Language"><option value="./" selected>ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
     <section class="controls">
@@ -52,6 +63,7 @@
       <button id="count" type="button" data-t="count" hidden>นับคะแนน</button>
       <button id="retry" type="button" data-t="retry" hidden>ลองใหม่</button>
     </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">ส่งเกมที่เล่นจบเพื่อช่วยฝึกบอท (ไม่มีข้อมูลส่วนตัว)</span></label>
     <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
     <p id="detail"></p>
     <section class="about">

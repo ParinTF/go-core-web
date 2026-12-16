@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>免费与 AI 下 9×9 围棋 · GO Core</title>
+  <meta name="description" content="在浏览器中免费与 GO Core 人工智能下 9×9 围棋，无需注册，手机和电脑都能玩。可选择简单、中等、困难难度和贴目。">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/zh/">
+  <meta property="og:title" content="免费与 AI 下 9×9 围棋 · GO Core">
+  <meta property="og:description" content="与从零开始训练的围棋 AI 对弈 9×9，在浏览器中免费运行，无需注册。">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/zh/", "description": "与从零开始训练的围棋 AI 对弈 9×9，在浏览器中免费运行，无需注册。", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "zh-Hans", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">与 GO Core 下围棋</h1>
+    <p class="sub" data-t="subtitle">9×9 棋盘 · 数子法（Tromp-Taylor） · 贴目从新对局开始生效</p>
+    <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/" selected>简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color">你的颜色</span>
+        <select id="color"><option value="1" data-t="black">黑棋（先行）</option><option value="2" data-t="white">白棋</option></select>
+      </label>
+      <label><span data-t="level">难度</span>
+        <select id="level">
+          <option value="25" data-t="easy">简单</option>
+          <option value="150" data-t="medium">中等</option>
+          <option value="800" data-t="hard">困难</option>
+        </select>
+      </label>
+      <label>komi
+        <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
+      </label>
+      <button id="new" type="button" data-t="newGame">新对局</button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass">停一手</button>
+      <button id="resign" type="button" data-t="resign">认输</button>
+      <button id="count" type="button" data-t="count" hidden>数子</button>
+      <button id="retry" type="button" data-t="retry" hidden>重试</button>
+    </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">发送已完成的对局以帮助训练 AI（不含个人信息）</span></label>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
+    <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">什么是围棋？</h2>
+      <p data-t="about1">围棋是两人轮流在棋盘上放置黑白棋子、以围取比对方更多地盘为目标的棋类游戏。在本页你可以免费在 9×9 棋盘上与 GO Core 对弈，无需注册或安装，电脑和手机都能玩。</p>
+      <h2 data-t="howTitle">怎么下</h2>
+      <p data-t="how1">点击棋盘上的交叉点落子。没有气的棋子或棋块会被提走。没有好棋时可以停一手；双方连续停一手时对局结束。系统会提示哪些是死子，你可以在数子前修改。采用数子法（Tromp-Taylor），白棋因后行获得 6.5 或 7.5 目贴目。</p>
+      <h2 data-t="botTitle">关于 GO Core</h2>
+      <p data-t="bot1">GO Core 是一个通过自我对弈从零开始训练的围棋 AI，结合神经网络与蒙特卡洛树搜索（MCTS），通过 WebAssembly 直接在你的浏览器中计算，无需服务器。可选择简单、中等或困难，执黑或执白。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go 9×9 gegen eine KI spielen – kostenlos · GO Core</title>
+  <meta name="description" content="Spiele Go (Baduk, Weiqi) auf einem 9×9-Brett gegen die KI GO Core, kostenlos im Browser. Ohne Anmeldung, auf Handy und Computer. Wähle Schwierigkeit und Komi.">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/de/">
+  <meta property="og:title" content="Go 9×9 gegen eine KI spielen · GO Core">
+  <meta property="og:description" content="9×9-Go gegen einen von Grund auf trainierten Bot. Kostenlos im Browser, ohne Anmeldung.">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og-de.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/de/", "description": "9×9-Go gegen einen von Grund auf trainierten Bot. Kostenlos im Browser, ohne Anmeldung.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "de", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">Go gegen GO Core spielen</h1>
+    <p class="sub" data-t="subtitle">9×9-Brett · Flächenzählung (Tromp-Taylor) · Komi gilt ab der neuen Partie</p>
+    <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/" selected>Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color">Deine Farbe</span>
+        <select id="color"><option value="1" data-t="black">Schwarz (beginnt)</option><option value="2" data-t="white">Weiß</option></select>
+      </label>
+      <label><span data-t="level">Stufe</span>
+        <select id="level">
+          <option value="25" data-t="easy">Leicht</option>
+          <option value="150" data-t="medium">Mittel</option>
+          <option value="800" data-t="hard">Schwer</option>
+        </select>
+      </label>
+      <label>komi
+        <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
+      </label>
+      <button id="new" type="button" data-t="newGame">Neue Partie</button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass">Passen</button>
+      <button id="resign" type="button" data-t="resign">Aufgeben</button>
+      <button id="count" type="button" data-t="count" hidden>Punkte zählen</button>
+      <button id="retry" type="button" data-t="retry" hidden>Erneut versuchen</button>
+    </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">Beendete Partien senden, um das Training des Bots zu unterstützen (keine persönlichen Daten)</span></label>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
+    <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">Was ist Go?</h2>
+      <p data-t="about1">Go (Baduk, Weiqi) ist ein Brettspiel, bei dem zwei Spieler abwechselnd schwarze und weiße Steine setzen, um mehr Gebiet als der Gegner zu umschließen. Auf dieser Seite kannst du Go auf einem 9×9-Brett kostenlos gegen GO Core spielen: ohne Anmeldung und ohne Installation, am Computer oder am Handy.</p>
+      <h2 data-t="howTitle">So wird gespielt</h2>
+      <p data-t="how1">Klicke auf einen Schnittpunkt, um einen Stein zu setzen. Ein Stein oder eine Gruppe ohne Freiheiten wird geschlagen. Passe, wenn du keinen guten Zug hast; zweimal Passen hintereinander beendet die Partie. Die Seite schlägt tote Steine vor, und du kannst das vor dem Zählen korrigieren. Gezählt wird nach Fläche (Tromp-Taylor), und Weiß erhält für den Nachzug ein Komi von 6,5 oder 7,5 Punkten.</p>
+      <h2 data-t="botTitle">Über den Bot GO Core</h2>
+      <p data-t="bot1">GO Core ist ein Go-Bot, der von Grund auf durch Spiele gegen sich selbst trainiert wurde. Er verbindet ein neuronales Netz mit Monte-Carlo-Baumsuche (MCTS) und rechnet per WebAssembly direkt in deinem Browser, ohne Server. Wähle leicht, mittel oder schwer und spiele Schwarz oder Weiß.</p>
+    </section>
+  </main>
+</body>
+</html>

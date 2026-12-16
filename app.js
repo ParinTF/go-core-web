@@ -1,12 +1,15 @@
-import { TEXT } from "./i18n.js?v=260f6a7dac48";
-import { acceptReply, PASS } from "./engine.js?v=260f6a7dac48";
+import { TEXT } from "./i18n.js?v=072ed97ea9c5";
+import { acceptReply, PASS } from "./engine.js?v=072ed97ea9c5";
+import { newRecord, addMove, finish as finishRecord, send } from "./record.js?v=072ed97ea9c5";
+import { COLLECTOR_URL } from "./config.js?v=072ed97ea9c5";
 
 const SEED = 42;
 const COLS = "ABCDEFGHJ";
 const SVG = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
 
-let lang = localStorage.getItem("lang") || (navigator.language.startsWith("th") ? "th" : "en");
+// each language has its own page (built by web/build.py); the page says which one it is
+const lang = document.documentElement.lang === "zh-Hans" ? "zh" : document.documentElement.lang;
 let worker = null;
 let ready = null;      // Promise that settles when the current worker has loaded the engine
 let latestId = 0;
@@ -17,8 +20,11 @@ let human = 1;
 let dead = null;       // boolean[81] during review
 let status = "loading";
 let detail = "";
+let modelInfo = { modelSha256: "", assets: "" }; // from the worker's version.json
+let record = null;      // the game being played, sent once when it ends
 
-const t = () => TEXT[lang];
+const t = () => TEXT[lang] || TEXT.en;
+const fmt = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
 // --- worker ---------------------------------------------------------------
 
@@ -26,7 +32,7 @@ function startWorker() {
   if (worker) worker.terminate();
   if (waiting) waiting.reject(new Error("restarted"));
   waiting = null;
-  worker = new Worker("worker.js?v=260f6a7dac48", { type: "module" });
+  worker = new Worker("worker.js?v=072ed97ea9c5", { type: "module" });
   ready = new Promise((resolve, reject) => {
     const fail = (err) => { // a crash after load must not leave the page "thinking" forever
       reject(err);
@@ -34,7 +40,10 @@ function startWorker() {
       loadFailed(err);
     };
     worker.onmessage = ({ data }) => {
-      if (data.type === "ready") return resolve();
+      if (data.type === "ready") {
+        modelInfo = { modelSha256: data.modelSha256, assets: data.assets };
+        return resolve();
+      }
       if (!("id" in data)) return fail(new Error(data.reason));
       if (!waiting || !acceptReply(latestId, data)) return; // stale reply from an old request
       const w = waiting;
@@ -71,7 +80,9 @@ async function newGame() {
       return loadFailed(e);
     }
   }
-  state = (await request({ type: "new", komi: Number($("komi").value) })).state;
+  const komi = Number($("komi").value);
+  state = (await request({ type: "new", komi })).state;
+  record = newRecord({ ...modelInfo, level: Number($("level").value), komi, human });
   phase = "play";
   status = "yourTurn";
   render();
@@ -89,6 +100,7 @@ async function humanMove(point) {
     return render();
   }
   state = reply.state;
+  addMove(record, point, null);
   detail = "";
   if (state.passes >= 2) return startReview();
   await botTurn();
@@ -105,8 +117,9 @@ async function botTurn() {
     return; // New game restarted the worker mid-search
   }
   state = reply.state;
+  addMove(record, state.lastMove, reply.winProb);
   const botWin = human === 1 ? 1 - reply.winProb : reply.winProb;
-  detail = (state.lastMove === PASS ? t().botPassed + " · " : "") + t().botWinRate(Math.round(botWin * 100));
+  detail = (state.lastMove === PASS ? t().botPassed + " · " : "") + fmt(t().botWinRate, { p: Math.round(botWin * 100) });
   if (state.passes >= 2) return startReview();
   phase = "play";
   status = "yourTurn";
@@ -139,12 +152,22 @@ function toggleGroup(point) {
 async function countScore() {
   const diff = (await request({ type: "score", dead })).blackMinusWhite;
   const winner = diff > 0 ? 1 : diff < 0 ? 2 : 0;
+  finishAndSend("score", diff);
   finish(winner ? `${winner === 1 ? "B" : "W"}+${Math.abs(diff)}` : "0", winner);
 }
 
 function resign() {
   if (phase !== "play") return;
+  finishAndSend("resign", null);
   finish(human === 1 ? "W+R" : "B+R", 3 - human);
+}
+
+function finishAndSend(end, blackMinusWhite) {
+  const r = record;
+  record = null; // one send per game, however often Count is clicked
+  if (!r || !r.moves.length) return;
+  finishRecord(r, end, blackMinusWhite);
+  if (COLLECTOR_URL && $("share").checked) send(r, COLLECTOR_URL);
 }
 
 function finish(result, winner) {
@@ -203,8 +226,6 @@ function drawBoard() {
 }
 
 function render() {
-  document.documentElement.lang = lang;
-  $("lang").textContent = lang === "th" ? "EN" : "ไทย";
   document.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t()[n.dataset.t]; });
   document.title = t().pageTitle;
   const busy = phase === "thinking" || phase === "loading";
@@ -215,9 +236,9 @@ function render() {
   $("new").disabled = phase === "loading";
   if (typeof status === "object") {
     const verdict = status.winner === 0 ? t().draw : status.winner === human ? t().youWin : t().youLose;
-    $("status").textContent = `${t().result(status.result)} · ${verdict}`;
+    $("status").textContent = `${fmt(t().result, { r: status.result })} · ${verdict}`;
   } else {
-    const color = human === 1 ? t().black.split(" ")[0] : t().white;
+    const color = human === 1 ? t().blackShort : t().white;
     $("status").textContent = status === "yourTurn" ? `${t().yourTurn} (${color})` : t()[status];
   }
   $("detail").textContent = detail;
@@ -231,11 +252,10 @@ $("pass").addEventListener("click", () => humanMove(PASS));
 $("resign").addEventListener("click", resign);
 $("count").addEventListener("click", countScore);
 $("retry").addEventListener("click", () => location.reload());
-$("lang").addEventListener("click", () => {
-  lang = lang === "th" ? "en" : "th";
-  localStorage.setItem("lang", lang);
-  render();
-});
+$("shareLabel").hidden = !COLLECTOR_URL;
+$("share").checked = localStorage.getItem("shareGames") !== "0";
+$("share").addEventListener("change", () => localStorage.setItem("shareGames", $("share").checked ? "1" : "0"));
+$("lang").addEventListener("change", () => { location.href = new URL($("lang").value, document.baseURI).href; });
 
 if (typeof WebAssembly !== "object" || typeof Worker !== "function") {
   status = "unsupported";

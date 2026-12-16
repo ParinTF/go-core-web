@@ -1,7 +1,8 @@
 // Module worker: owns the engine and the game, so bot searches never block the page.
-import { loadEngine } from "./engine.js?v=260f6a7dac48";
+import { loadEngine } from "./engine.js?v=072ed97ea9c5";
 
 let engine = null;
+let version = null;
 
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 
@@ -11,10 +12,11 @@ async function init() {
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
     return r;
   };
-  const [wasm, model, version] = await Promise.all([
-    get("engine.wasm?v=260f6a7dac48").then((r) => r.arrayBuffer()),
-    get("v25.gcnn?v=260f6a7dac48").then((r) => r.arrayBuffer()),
-    get("version.json?v=260f6a7dac48").then((r) => r.json()),
+  let wasm, model;
+  [wasm, model, version] = await Promise.all([
+    get("engine.wasm?v=072ed97ea9c5").then((r) => r.arrayBuffer()),
+    get("v25.gcnn?v=072ed97ea9c5").then((r) => r.arrayBuffer()),
+    get("version.json?v=072ed97ea9c5").then((r) => r.json()),
   ]);
   const sha = hex(await crypto.subtle.digest("SHA-256", model));
   if (sha !== version.model_sha256) throw new Error("model checksum mismatch");
@@ -47,7 +49,7 @@ self.onmessage = async ({ data }) => {
   if (data.type === "init") {
     try {
       await init();
-      self.postMessage({ type: "ready" });
+      self.postMessage({ type: "ready", modelSha256: version.model_sha256, assets: version.assets });
     } catch (e) {
       self.postMessage({ type: "error", reason: String(e.message || e) });
     }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI와 9줄 바둑 무료 대국 · GO Core</title>
+  <meta name="description" content="브라우저에서 GO Core AI와 9줄 바둑을 무료로 둘 수 있습니다. 회원가입 없이 휴대폰과 컴퓨터에서 가능하며, 난이도(쉬움·보통·어려움)와 덤을 고를 수 있습니다.">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/ko/">
+  <meta property="og:title" content="AI와 9줄 바둑 무료 대국 · GO Core">
+  <meta property="og:description" content="처음부터 스스로 학습한 바둑 AI와 9줄 바둑. 브라우저에서 무료, 가입 불필요.">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og-ko.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/ko/", "description": "처음부터 스스로 학습한 바둑 AI와 9줄 바둑. 브라우저에서 무료, 가입 불필요.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">GO Core와 바둑 두기</h1>
+    <p class="sub" data-t="subtitle">9줄 바둑판 · 면적 계가(Tromp-Taylor) · 덤은 새 대국부터 적용</p>
+    <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/" selected>한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color">내 돌</span>
+        <select id="color"><option value="1" data-t="black">흑 (선수)</option><option value="2" data-t="white">백</option></select>
+      </label>
+      <label><span data-t="level">난이도</span>
+        <select id="level">
+          <option value="25" data-t="easy">쉬움</option>
+          <option value="150" data-t="medium">보통</option>
+          <option value="800" data-t="hard">어려움</option>
+        </select>
+      </label>
+      <label>komi
+        <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
+      </label>
+      <button id="new" type="button" data-t="newGame">새 대국</button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass">패스</button>
+      <button id="resign" type="button" data-t="resign">기권</button>
+      <button id="count" type="button" data-t="count" hidden>계가</button>
+      <button id="retry" type="button" data-t="retry" hidden>다시 시도</button>
+    </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">끝난 대국을 보내 AI 학습 돕기 (개인정보 없음)</span></label>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
+    <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">바둑이란?</h2>
+      <p data-t="about1">바둑은 두 사람이 번갈아 흑돌과 백돌을 놓아 상대보다 더 많은 집을 차지하는 보드게임입니다. 이 페이지에서는 9줄 바둑판에서 GO Core와 무료로 대국할 수 있습니다. 회원가입이나 설치 없이 컴퓨터와 휴대폰에서 즐길 수 있습니다.</p>
+      <h2 data-t="howTitle">두는 방법</h2>
+      <p data-t="how1">바둑판의 교차점을 클릭해 돌을 놓습니다. 활로가 모두 막힌 돌이나 돌 무리는 따냅니다. 둘 곳이 마땅치 않으면 패스하고, 양쪽이 연속으로 패스하면 대국이 끝납니다. 죽은 돌 후보가 표시되며 계가 전에 고칠 수 있습니다. 면적 계가(Tromp-Taylor)를 사용하며, 후수인 백은 덤 6.5집 또는 7.5집을 받습니다.</p>
+      <h2 data-t="botTitle">GO Core 소개</h2>
+      <p data-t="bot1">GO Core는 자기 대국으로 처음부터 학습한 바둑 AI입니다. 신경망과 몬테카를로 트리 탐색(MCTS)을 함께 사용하며, WebAssembly로 여러분의 브라우저 안에서 직접 계산하므로 서버가 필요 없습니다. 난이도와 흑·백을 고를 수 있습니다.</p>
+    </section>
+  </main>
+</body>
+</html>

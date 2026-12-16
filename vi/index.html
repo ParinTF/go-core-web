@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chơi cờ vây 9×9 với AI miễn phí · GO Core</title>
+  <meta name="description" content="Chơi cờ vây (Go, Baduk) trên bàn 9×9 với AI GO Core miễn phí ngay trên trình duyệt. Không cần đăng ký, chơi được trên điện thoại và máy tính. Chọn độ khó và komi.">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="th" href="https://parintf.github.io/go-core-web/">
+  <link rel="alternate" hreflang="en" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://parintf.github.io/go-core-web/zh/">
+  <link rel="alternate" hreflang="ja" href="https://parintf.github.io/go-core-web/ja/">
+  <link rel="alternate" hreflang="ko" href="https://parintf.github.io/go-core-web/ko/">
+  <link rel="alternate" hreflang="es" href="https://parintf.github.io/go-core-web/es/">
+  <link rel="alternate" hreflang="pt" href="https://parintf.github.io/go-core-web/pt/">
+  <link rel="alternate" hreflang="fr" href="https://parintf.github.io/go-core-web/fr/">
+  <link rel="alternate" hreflang="de" href="https://parintf.github.io/go-core-web/de/">
+  <link rel="alternate" hreflang="ru" href="https://parintf.github.io/go-core-web/ru/">
+  <link rel="alternate" hreflang="vi" href="https://parintf.github.io/go-core-web/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://parintf.github.io/go-core-web/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/vi/">
+  <meta property="og:title" content="Chơi cờ vây 9×9 với AI miễn phí · GO Core">
+  <meta property="og:description" content="Cờ vây 9×9 với bot tự học từ con số không. Miễn phí trên trình duyệt, không cần đăng ký.">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og-vi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/vi/", "description": "Cờ vây 9×9 với bot tự học từ con số không. Miễn phí trên trình duyệt, không cần đăng ký.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="style.css?v=072ed97ea9c5">
+  <script type="module" src="app.js?v=072ed97ea9c5"></script>
+</head>
+<body>
+  <header>
+    <h1 data-t="title">Chơi cờ vây với GO Core</h1>
+    <p class="sub" data-t="subtitle">Bàn 9×9 · tính điểm theo diện tích (Tromp-Taylor) · komi áp dụng từ ván mới</p>
+    <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/" selected>Tiếng Việt</option></select>
+  </header>
+  <main>
+    <section class="controls">
+      <label><span data-t="color">Màu của bạn</span>
+        <select id="color"><option value="1" data-t="black">Đen (đi trước)</option><option value="2" data-t="white">Trắng</option></select>
+      </label>
+      <label><span data-t="level">Độ khó</span>
+        <select id="level">
+          <option value="25" data-t="easy">Dễ</option>
+          <option value="150" data-t="medium">Vừa</option>
+          <option value="800" data-t="hard">Khó</option>
+        </select>
+      </label>
+      <label>komi
+        <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
+      </label>
+      <button id="new" type="button" data-t="newGame">Ván mới</button>
+    </section>
+    <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
+    <section class="actions">
+      <button id="pass" type="button" data-t="pass">Bỏ lượt</button>
+      <button id="resign" type="button" data-t="resign">Đầu hàng</button>
+      <button id="count" type="button" data-t="count" hidden>Tính điểm</button>
+      <button id="retry" type="button" data-t="retry" hidden>Thử lại</button>
+    </section>
+    <label id="shareLabel" class="share"><input id="share" type="checkbox" checked> <span data-t="share">Gửi các ván đã xong để giúp huấn luyện bot (không có dữ liệu cá nhân)</span></label>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
+    <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">Cờ vây là gì?</h2>
+      <p data-t="about1">Cờ vây (Go, Baduk, Weiqi) là trò chơi trên bàn cờ, hai người lần lượt đặt quân đen và trắng để vây được nhiều đất hơn đối thủ. Trên trang này bạn có thể chơi cờ vây trên bàn 9×9 với GO Core miễn phí: không cần đăng ký hay cài đặt, trên máy tính hoặc điện thoại.</p>
+      <h2 data-t="howTitle">Cách chơi</h2>
+      <p data-t="how1">Bấm vào một giao điểm để đặt quân. Quân hoặc nhóm quân không còn khí sẽ bị bắt. Bỏ lượt khi không có nước hay; hai lần bỏ lượt liên tiếp kết thúc ván. Trang sẽ đề xuất quân chết và bạn có thể sửa trước khi tính điểm. Tính điểm theo diện tích (Tromp-Taylor), bên Trắng được komi 6,5 hoặc 7,5 điểm vì đi sau.</p>
+      <h2 data-t="botTitle">Về bot GO Core</h2>
+      <p data-t="bot1">GO Core là bot cờ vây tự học từ con số không bằng cách tự chơi với chính nó. Bot kết hợp mạng nơ-ron với tìm kiếm cây Monte Carlo (MCTS) và tính toán ngay trong trình duyệt của bạn qua WebAssembly, không cần máy chủ. Chọn dễ, vừa hoặc khó và cầm quân Đen hoặc Trắng.</p>
+    </section>
+  </main>
+</body>
+</html>
