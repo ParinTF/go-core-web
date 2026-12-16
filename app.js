@@ -1,7 +1,7 @@
-import { TEXT } from "./i18n.js?v=072ed97ea9c5";
-import { acceptReply, PASS } from "./engine.js?v=072ed97ea9c5";
-import { newRecord, addMove, finish as finishRecord, send } from "./record.js?v=072ed97ea9c5";
-import { COLLECTOR_URL } from "./config.js?v=072ed97ea9c5";
+import { TEXT } from "./i18n.js?v=e72d55aedb34";
+import { acceptReply, PASS } from "./engine.js?v=e72d55aedb34";
+import { newRecord, addMove, finish as finishRecord, send } from "./record.js?v=e72d55aedb34";
+import { COLLECTOR_URL } from "./config.js?v=e72d55aedb34";
 
 const SEED = 42;
 const COLS = "ABCDEFGHJ";
@@ -32,7 +32,7 @@ function startWorker() {
   if (worker) worker.terminate();
   if (waiting) waiting.reject(new Error("restarted"));
   waiting = null;
-  worker = new Worker("worker.js?v=072ed97ea9c5", { type: "module" });
+  worker = new Worker("worker.js?v=e72d55aedb34", { type: "module" });
   ready = new Promise((resolve, reject) => {
     const fail = (err) => { // a crash after load must not leave the page "thinking" forever
       reject(err);
