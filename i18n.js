@@ -1,6 +1,13 @@
 export const TEXT = {
   th: {
-    title: "เล่นโกกับ GO Core",
+    title: "เล่นหมากล้อมกับ GO Core",
+    pageTitle: "เล่นหมากล้อม (โกะ) 9×9 กับ AI ฟรี · GO Core",
+    aboutTitle: "หมากล้อมคืออะไร",
+    about1: "หมากล้อม (โกะ, Go, Baduk, Weiqi) เป็นเกมกระดานที่สองฝ่ายผลัดกันวางหมากดำและขาว เพื่อล้อมพื้นที่ให้ได้มากกว่าคู่แข่ง หน้านี้ให้คุณเล่นหมากล้อมบนกระดาน 9×9 กับ GO Core ได้ฟรี ไม่ต้องสมัครสมาชิกหรือติดตั้งโปรแกรม เล่นได้ทั้งบนคอมพิวเตอร์และมือถือ",
+    howTitle: "วิธีเล่น",
+    how1: "คลิกจุดตัดบนกระดานเพื่อวางหมาก หมากหรือกลุ่มหมากที่ถูกล้อมจนไม่เหลือช่องหายใจจะถูกจับออก กดผ่านเมื่อไม่มีตาที่ดี เมื่อผ่านติดกันสองครั้งเกมจบ ระบบเสนอหมากที่ตาย คุณแก้ได้ก่อนกดนับคะแนน นับแบบพื้นที่ (Tromp-Taylor) และขาวได้ komi 6.5 หรือ 7.5 แต้มชดเชยที่ดำได้เดินก่อน",
+    botTitle: "เกี่ยวกับบอท GO Core",
+    bot1: "GO Core เป็นบอทหมากล้อมที่ฝึกจากศูนย์ด้วยการเล่นกับตัวเอง ใช้โครงข่ายประสาทเทียมร่วมกับการค้นหาแบบ Monte Carlo Tree Search (MCTS) และคิดในเบราว์เซอร์ของคุณเองผ่าน WebAssembly ไม่ต้องใช้เซิร์ฟเวอร์ เลือกระดับง่าย กลาง หรือยาก และเลือกถือหมากดำหรือขาวได้",
     subtitle: "กระดาน 9×9 · นับแบบพื้นที่ (Tromp-Taylor) · komi มีผลเมื่อกดเริ่มใหม่",
     newGame: "เริ่มใหม่",
     pass: "ผ่าน",
@@ -31,6 +38,13 @@ export const TEXT = {
   },
   en: {
     title: "Play Go against GO Core",
+    pageTitle: "Play Go (Baduk) 9×9 against an AI for free · GO Core",
+    aboutTitle: "What is Go?",
+    about1: "Go (Baduk, Weiqi) is a board game where two players take turns placing black and white stones to surround more territory than the opponent. On this page you can play Go on a 9×9 board against GO Core for free: no sign-up and nothing to install, on a computer or a phone.",
+    howTitle: "How to play",
+    how1: "Click an intersection to place a stone. A stone or group with no empty neighbouring points left is captured. Pass when you have no good move; two passes in a row end the game. The page suggests which stones are dead and you can correct it before counting. Scoring is by area (Tromp-Taylor), and White gets a komi of 6.5 or 7.5 points for moving second.",
+    botTitle: "About the GO Core bot",
+    bot1: "GO Core is a Go bot trained from scratch by playing itself. It combines a neural network with Monte Carlo Tree Search (MCTS) and thinks inside your own browser through WebAssembly, with no server. Choose easy, medium or hard, and play Black or White.",
     subtitle: "9×9 board · area scoring (Tromp-Taylor) · komi applies from New game",
     newGame: "New game",
     pass: "Pass",

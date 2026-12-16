@@ -1,5 +1,5 @@
-import { TEXT } from "./i18n.js?v=64f5df30bf54";
-import { acceptReply, PASS } from "./engine.js?v=64f5df30bf54";
+import { TEXT } from "./i18n.js?v=260f6a7dac48";
+import { acceptReply, PASS } from "./engine.js?v=260f6a7dac48";
 
 const SEED = 42;
 const COLS = "ABCDEFGHJ";
@@ -26,7 +26,7 @@ function startWorker() {
   if (worker) worker.terminate();
   if (waiting) waiting.reject(new Error("restarted"));
   waiting = null;
-  worker = new Worker("worker.js?v=64f5df30bf54", { type: "module" });
+  worker = new Worker("worker.js?v=260f6a7dac48", { type: "module" });
   ready = new Promise((resolve, reject) => {
     const fail = (err) => { // a crash after load must not leave the page "thinking" forever
       reject(err);
@@ -206,7 +206,7 @@ function render() {
   document.documentElement.lang = lang;
   $("lang").textContent = lang === "th" ? "EN" : "ไทย";
   document.querySelectorAll("[data-t]").forEach((n) => { n.textContent = t()[n.dataset.t]; });
-  document.title = t().title;
+  document.title = t().pageTitle;
   const busy = phase === "thinking" || phase === "loading";
   $("board").classList.toggle("busy", busy);
   $("pass").disabled = $("resign").disabled = phase !== "play";

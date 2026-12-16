@@ -3,42 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GO Core</title>
-  <link rel="stylesheet" href="style.css?v=64f5df30bf54">
-  <script type="module" src="app.js?v=64f5df30bf54"></script>
+  <title>เล่นหมากล้อม (โกะ) 9×9 กับ AI ฟรี · GO Core</title>
+  <meta name="description" content="เล่นหมากล้อม (โกะ, Go, Baduk) กระดาน 9×9 กับบอท AI GO Core ฟรี ไม่ต้องสมัคร เล่นได้บนมือถือและคอมพิวเตอร์ เลือกระดับง่าย กลาง ยาก และ komi ได้">
+  <link rel="canonical" href="https://parintf.github.io/go-core-web/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f6f4f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parintf.github.io/go-core-web/">
+  <meta property="og:title" content="เล่นหมากล้อม 9×9 กับ AI ฟรี · GO Core">
+  <meta property="og:description" content="หมากล้อม (โกะ) 9×9 กับบอทที่ฝึกจากศูนย์ เล่นฟรีในเบราว์เซอร์ ไม่ต้องสมัคร">
+  <meta property="og:image" content="https://parintf.github.io/go-core-web/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/", "description": "Play 9x9 Go (หมากล้อม, Baduk, Weiqi) against an AI trained from scratch, free in the browser.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": ["th", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "THB"}}</script>
+  <link rel="stylesheet" href="style.css?v=260f6a7dac48">
+  <script type="module" src="app.js?v=260f6a7dac48"></script>
 </head>
 <body>
   <header>
-    <h1 data-t="title"></h1>
-    <p class="sub" data-t="subtitle"></p>
+    <h1 data-t="title">เล่นหมากล้อมกับ GO Core</h1>
+    <p class="sub" data-t="subtitle">กระดาน 9×9 · นับแบบพื้นที่ (Tromp-Taylor) · komi มีผลเมื่อกดเริ่มใหม่</p>
     <button id="lang" type="button" aria-label="Language">EN</button>
   </header>
   <main>
     <section class="controls">
-      <label><span data-t="color"></span>
-        <select id="color"><option value="1" data-t="black"></option><option value="2" data-t="white"></option></select>
+      <label><span data-t="color">สีของคุณ</span>
+        <select id="color"><option value="1" data-t="black">ดำ (เดินก่อน)</option><option value="2" data-t="white">ขาว</option></select>
       </label>
-      <label><span data-t="level"></span>
+      <label><span data-t="level">ระดับ</span>
         <select id="level">
-          <option value="25" data-t="easy"></option>
-          <option value="150" data-t="medium"></option>
-          <option value="800" data-t="hard"></option>
+          <option value="25" data-t="easy">ง่าย</option>
+          <option value="150" data-t="medium">กลาง</option>
+          <option value="800" data-t="hard">ยาก</option>
         </select>
       </label>
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
-      <button id="new" type="button" data-t="newGame"></button>
+      <button id="new" type="button" data-t="newGame">เริ่มใหม่</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
     <section class="actions">
-      <button id="pass" type="button" data-t="pass"></button>
-      <button id="resign" type="button" data-t="resign"></button>
-      <button id="count" type="button" data-t="count" hidden></button>
-      <button id="retry" type="button" data-t="retry" hidden></button>
+      <button id="pass" type="button" data-t="pass">ผ่าน</button>
+      <button id="resign" type="button" data-t="resign">ยอมแพ้</button>
+      <button id="count" type="button" data-t="count" hidden>นับคะแนน</button>
+      <button id="retry" type="button" data-t="retry" hidden>ลองใหม่</button>
     </section>
-    <p id="status" role="status" aria-live="polite"></p>
+    <p id="status" role="status" aria-live="polite">กำลังโหลดบอท…</p>
     <p id="detail"></p>
+    <section class="about">
+      <h2 data-t="aboutTitle">หมากล้อมคืออะไร</h2>
+      <p data-t="about1">หมากล้อม (โกะ, Go, Baduk, Weiqi) เป็นเกมกระดานที่สองฝ่ายผลัดกันวางหมากดำและขาว เพื่อล้อมพื้นที่ให้ได้มากกว่าคู่แข่ง หน้านี้ให้คุณเล่นหมากล้อมบนกระดาน 9×9 กับ GO Core ได้ฟรี ไม่ต้องสมัครสมาชิกหรือติดตั้งโปรแกรม เล่นได้ทั้งบนคอมพิวเตอร์และมือถือ</p>
+      <h2 data-t="howTitle">วิธีเล่น</h2>
+      <p data-t="how1">คลิกจุดตัดบนกระดานเพื่อวางหมาก หมากหรือกลุ่มหมากที่ถูกล้อมจนไม่เหลือช่องหายใจจะถูกจับออก กดผ่านเมื่อไม่มีตาที่ดี เมื่อผ่านติดกันสองครั้งเกมจบ ระบบเสนอหมากที่ตาย คุณแก้ได้ก่อนกดนับคะแนน นับแบบพื้นที่ (Tromp-Taylor) และขาวได้ komi 6.5 หรือ 7.5 แต้มชดเชยที่ดำได้เดินก่อน</p>
+      <h2 data-t="botTitle">เกี่ยวกับบอท GO Core</h2>
+      <p data-t="bot1">GO Core เป็นบอทหมากล้อมที่ฝึกจากศูนย์ด้วยการเล่นกับตัวเอง ใช้โครงข่ายประสาทเทียมร่วมกับการค้นหาแบบ Monte Carlo Tree Search (MCTS) และคิดในเบราว์เซอร์ของคุณเองผ่าน WebAssembly ไม่ต้องใช้เซิร์ฟเวอร์ เลือกระดับง่าย กลาง หรือยาก และเลือกถือหมากดำหรือขาวได้</p>
+    </section>
   </main>
 </body>
 </html>

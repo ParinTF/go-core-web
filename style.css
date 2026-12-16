@@ -24,3 +24,6 @@ button:disabled, select:disabled { opacity: 0.5; cursor: default; }
 #board .last { fill: none; stroke: #d33; stroke-width: 0.07; }
 #status { margin: 0; font-weight: 600; min-height: 1.4em; text-align: center; }
 #detail { margin: 0; color: var(--muted); font-size: 0.9rem; min-height: 1.2em; text-align: center; }
+.about { max-width: 560px; margin-top: 16px; line-height: 1.6; }
+.about h2 { font-size: 1.1rem; margin: 16px 0 4px; }
+.about p { margin: 0; color: #333; }
