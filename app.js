@@ -1,7 +1,6 @@
-import { TEXT } from "./i18n.js?v=f781e6a46983";
-import { acceptReply, PASS } from "./engine.js?v=f781e6a46983";
+import { TEXT } from "./i18n.js?v=64f5df30bf54";
+import { acceptReply, PASS } from "./engine.js?v=64f5df30bf54";
 
-const KOMI = 6.5;
 const SEED = 42;
 const COLS = "ABCDEFGHJ";
 const SVG = "http://www.w3.org/2000/svg";
@@ -27,7 +26,7 @@ function startWorker() {
   if (worker) worker.terminate();
   if (waiting) waiting.reject(new Error("restarted"));
   waiting = null;
-  worker = new Worker("worker.js?v=f781e6a46983", { type: "module" });
+  worker = new Worker("worker.js?v=64f5df30bf54", { type: "module" });
   ready = new Promise((resolve, reject) => {
     const fail = (err) => { // a crash after load must not leave the page "thinking" forever
       reject(err);
@@ -72,7 +71,7 @@ async function newGame() {
       return loadFailed(e);
     }
   }
-  state = (await request({ type: "new", komi: KOMI })).state;
+  state = (await request({ type: "new", komi: Number($("komi").value) })).state;
   phase = "play";
   status = "yourTurn";
   render();

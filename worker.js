@@ -1,5 +1,5 @@
 // Module worker: owns the engine and the game, so bot searches never block the page.
-import { loadEngine } from "./engine.js?v=f781e6a46983";
+import { loadEngine } from "./engine.js?v=64f5df30bf54";
 
 let engine = null;
 
@@ -12,9 +12,9 @@ async function init() {
     return r;
   };
   const [wasm, model, version] = await Promise.all([
-    get("engine.wasm?v=f781e6a46983").then((r) => r.arrayBuffer()),
-    get("v25.gcnn?v=f781e6a46983").then((r) => r.arrayBuffer()),
-    get("version.json?v=f781e6a46983").then((r) => r.json()),
+    get("engine.wasm?v=64f5df30bf54").then((r) => r.arrayBuffer()),
+    get("v25.gcnn?v=64f5df30bf54").then((r) => r.arrayBuffer()),
+    get("version.json?v=64f5df30bf54").then((r) => r.json()),
   ]);
   const sha = hex(await crypto.subtle.digest("SHA-256", model));
   if (sha !== version.model_sha256) throw new Error("model checksum mismatch");

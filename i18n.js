@@ -1,7 +1,7 @@
 export const TEXT = {
   th: {
     title: "เล่นโกกับ GO Core",
-    subtitle: "กระดาน 9×9 · komi 6.5 · นับแบบพื้นที่ (Tromp-Taylor)",
+    subtitle: "กระดาน 9×9 · นับแบบพื้นที่ (Tromp-Taylor) · komi มีผลเมื่อกดเริ่มใหม่",
     newGame: "เริ่มใหม่",
     pass: "ผ่าน",
     resign: "ยอมแพ้",
@@ -31,7 +31,7 @@ export const TEXT = {
   },
   en: {
     title: "Play Go against GO Core",
-    subtitle: "9×9 board · komi 6.5 · area scoring (Tromp-Taylor)",
+    subtitle: "9×9 board · area scoring (Tromp-Taylor) · komi applies from New game",
     newGame: "New game",
     pass: "Pass",
     resign: "Resign",
