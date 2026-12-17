@@ -31,13 +31,13 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/en/", "description": "9×9 Go against a bot trained from scratch. Free in your browser, no sign-up.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">Play Go against GO Core</h1>
-    <p class="sub" data-t="subtitle">9×9 board · area scoring (Tromp-Taylor) · komi applies from New game</p>
+    <p class="sub" data-t="subtitle">9×9 board · area or territory scoring · komi and scoring apply from New game</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/" selected>English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">Scoring</span>
+        <select id="scoring"><option value="area" data-t="area">Area (Chinese)</option><option value="territory" data-t="territory">Territory (Japanese)</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">New game</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">What is Go?</h2>
       <p data-t="about1">Go (Baduk, Weiqi) is a board game where two players take turns placing black and white stones to surround more territory than the opponent. On this page you can play Go on a 9×9 board against GO Core for free: no sign-up and nothing to install, on a computer or a phone.</p>
       <h2 data-t="howTitle">How to play</h2>
-      <p data-t="how1">Click an intersection to place a stone. A stone or group with no empty neighbouring points left is captured. Pass when you have no good move; two passes in a row end the game. The page suggests which stones are dead and you can correct it before counting. Scoring is by area (Tromp-Taylor), and White gets a komi of 6.5 or 7.5 points for moving second.</p>
+      <p data-t="how1">Click an intersection to place a stone. A stone or group with no empty neighbouring points left is captured. Pass when you have no good move; two passes in a row end the game. The page suggests which stones are dead and you can correct it before counting. Choose area scoring (Chinese) or territory scoring (Japanese), and White gets a komi of 6.5 or 7.5 points for moving second.</p>
       <h2 data-t="botTitle">About the GO Core bot</h2>
       <p data-t="bot1">GO Core is a Go bot trained from scratch by playing itself. It combines a neural network with Monte Carlo Tree Search (MCTS) and thinks inside your own browser through WebAssembly, with no server. Choose easy, medium or hard, and play Black or White.</p>
     </section>

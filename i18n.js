@@ -10,7 +10,7 @@ export const TEXT = {
     "ogLine1": "เล่นหมากล้อม 9×9",
     "ogLine2": "กับ AI ฟรี ในเบราว์เซอร์",
     "title": "เล่นหมากล้อมกับ GO Core",
-    "subtitle": "กระดาน 9×9 · นับแบบพื้นที่ (Tromp-Taylor) · komi มีผลเมื่อกดเริ่มใหม่",
+    "subtitle": "กระดาน 9×9 · นับแบบพื้นที่หรืออาณาเขต · komi และวิธีนับมีผลเมื่อกดเริ่มใหม่",
     "color": "สีของคุณ",
     "black": "ดำ (เดินก่อน)",
     "blackShort": "ดำ",
@@ -41,10 +41,13 @@ export const TEXT = {
     "aboutTitle": "หมากล้อมคืออะไร",
     "about1": "หมากล้อม (โกะ, Go, Baduk, Weiqi) เป็นเกมกระดานที่สองฝ่ายผลัดกันวางหมากดำและขาว เพื่อล้อมพื้นที่ให้ได้มากกว่าคู่แข่ง หน้านี้ให้คุณเล่นหมากล้อมบนกระดาน 9×9 กับ GO Core ได้ฟรี ไม่ต้องสมัครสมาชิกหรือติดตั้งโปรแกรม เล่นได้ทั้งบนคอมพิวเตอร์และมือถือ",
     "howTitle": "วิธีเล่น",
-    "how1": "คลิกจุดตัดบนกระดานเพื่อวางหมาก หมากหรือกลุ่มหมากที่ถูกล้อมจนไม่เหลือช่องหายใจจะถูกจับออก กดผ่านเมื่อไม่มีตาที่ดี เมื่อผ่านติดกันสองครั้งเกมจบ ระบบเสนอหมากที่ตาย คุณแก้ได้ก่อนกดนับคะแนน นับแบบพื้นที่ (Tromp-Taylor) และขาวได้ komi 6.5 หรือ 7.5 แต้มชดเชยที่ดำได้เดินก่อน",
+    "how1": "คลิกจุดตัดบนกระดานเพื่อวางหมาก หมากหรือกลุ่มหมากที่ถูกล้อมจนไม่เหลือช่องหายใจจะถูกจับออก กดผ่านเมื่อไม่มีตาที่ดี เมื่อผ่านติดกันสองครั้งเกมจบ ระบบเสนอหมากที่ตาย คุณแก้ได้ก่อนกดนับคะแนน นับได้ทั้งแบบพื้นที่ (จีน) และแบบอาณาเขต (ญี่ปุ่น) และขาวได้ komi 6.5 หรือ 7.5 แต้มชดเชยที่ดำได้เดินก่อน",
     "botTitle": "เกี่ยวกับบอท GO Core",
     "bot1": "GO Core เป็นบอทหมากล้อมที่ฝึกจากศูนย์ด้วยการเล่นกับตัวเอง ใช้โครงข่ายประสาทเทียมร่วมกับการค้นหาแบบ Monte Carlo Tree Search (MCTS) และคิดในเบราว์เซอร์ของคุณเองผ่าน WebAssembly ไม่ต้องใช้เซิร์ฟเวอร์ เลือกระดับง่าย กลาง หรือยาก และเลือกถือหมากดำหรือขาวได้",
-    "pass": "ผ่าน"
+    "pass": "ผ่าน",
+    "scoring": "การนับแต้ม",
+    "area": "พื้นที่ (จีน)",
+    "territory": "อาณาเขต (ญี่ปุ่น)"
   },
   "en": {
     "langName": "English",
@@ -55,7 +58,7 @@ export const TEXT = {
     "ogLine1": "Play 9×9 Go",
     "ogLine2": "against an AI, free in your browser",
     "title": "Play Go against GO Core",
-    "subtitle": "9×9 board · area scoring (Tromp-Taylor) · komi applies from New game",
+    "subtitle": "9×9 board · area or territory scoring · komi and scoring apply from New game",
     "color": "Your color",
     "black": "Black (moves first)",
     "blackShort": "Black",
@@ -86,10 +89,13 @@ export const TEXT = {
     "aboutTitle": "What is Go?",
     "about1": "Go (Baduk, Weiqi) is a board game where two players take turns placing black and white stones to surround more territory than the opponent. On this page you can play Go on a 9×9 board against GO Core for free: no sign-up and nothing to install, on a computer or a phone.",
     "howTitle": "How to play",
-    "how1": "Click an intersection to place a stone. A stone or group with no empty neighbouring points left is captured. Pass when you have no good move; two passes in a row end the game. The page suggests which stones are dead and you can correct it before counting. Scoring is by area (Tromp-Taylor), and White gets a komi of 6.5 or 7.5 points for moving second.",
+    "how1": "Click an intersection to place a stone. A stone or group with no empty neighbouring points left is captured. Pass when you have no good move; two passes in a row end the game. The page suggests which stones are dead and you can correct it before counting. Choose area scoring (Chinese) or territory scoring (Japanese), and White gets a komi of 6.5 or 7.5 points for moving second.",
     "botTitle": "About the GO Core bot",
     "bot1": "GO Core is a Go bot trained from scratch by playing itself. It combines a neural network with Monte Carlo Tree Search (MCTS) and thinks inside your own browser through WebAssembly, with no server. Choose easy, medium or hard, and play Black or White.",
-    "pass": "Pass"
+    "pass": "Pass",
+    "scoring": "Scoring",
+    "area": "Area (Chinese)",
+    "territory": "Territory (Japanese)"
   },
   "zh": {
     "langName": "简体中文",
@@ -100,7 +106,7 @@ export const TEXT = {
     "ogLine1": "下 9×9 围棋",
     "ogLine2": "与 AI 对弈，浏览器中免费",
     "title": "与 GO Core 下围棋",
-    "subtitle": "9×9 棋盘 · 数子法（Tromp-Taylor） · 贴目从新对局开始生效",
+    "subtitle": "9×9 棋盘 · 数子法或数目法 · 贴目和计分方式从新对局开始生效",
     "color": "你的颜色",
     "black": "黑棋（先行）",
     "blackShort": "黑棋",
@@ -131,10 +137,13 @@ export const TEXT = {
     "aboutTitle": "什么是围棋？",
     "about1": "围棋是两人轮流在棋盘上放置黑白棋子、以围取比对方更多地盘为目标的棋类游戏。在本页你可以免费在 9×9 棋盘上与 GO Core 对弈，无需注册或安装，电脑和手机都能玩。",
     "howTitle": "怎么下",
-    "how1": "点击棋盘上的交叉点落子。没有气的棋子或棋块会被提走。没有好棋时可以停一手；双方连续停一手时对局结束。系统会提示哪些是死子，你可以在数子前修改。采用数子法（Tromp-Taylor），白棋因后行获得 6.5 或 7.5 目贴目。",
+    "how1": "点击棋盘上的交叉点落子。没有气的棋子或棋块会被提走。没有好棋时可以停一手；双方连续停一手时对局结束。系统会提示哪些是死子，你可以在数子前修改。可选择数子法（中国规则）或数目法（日本规则），白棋因后行获得 6.5 或 7.5 目贴目。",
     "botTitle": "关于 GO Core",
     "bot1": "GO Core 是一个通过自我对弈从零开始训练的围棋 AI，结合神经网络与蒙特卡洛树搜索（MCTS），通过 WebAssembly 直接在你的浏览器中计算，无需服务器。可选择简单、中等或困难，执黑或执白。",
-    "pass": "停一手"
+    "pass": "停一手",
+    "scoring": "计分",
+    "area": "数子（中国）",
+    "territory": "数目（日本）"
   },
   "ja": {
     "langName": "日本語",
@@ -145,7 +154,7 @@ export const TEXT = {
     "ogLine1": "9路盤の囲碁",
     "ogLine2": "AIと無料で対局（ブラウザで）",
     "title": "GO Coreと囲碁を打つ",
-    "subtitle": "9路盤 · 面積計算（Tromp-Taylor） · コミは新しい対局から反映",
+    "subtitle": "9路盤 · 面積計算または地計算 · コミと計算方法は新しい対局から反映",
     "color": "あなたの色",
     "black": "黒（先番）",
     "blackShort": "黒",
@@ -176,10 +185,13 @@ export const TEXT = {
     "aboutTitle": "囲碁とは",
     "about1": "囲碁は、二人が交互に黒と白の石を盤上に置き、相手より多くの地を囲むことを目指すボードゲームです。このページでは、9路盤でGO Coreと無料で対局できます。登録もインストールも不要で、パソコンでもスマホでも遊べます。",
     "howTitle": "遊び方",
-    "how1": "盤上の交点をクリックして石を置きます。呼吸点（ダメ）がなくなった石や石のグループは取られます。良い手がないときはパスし、両者が続けてパスすると終局です。死に石の候補が表示されるので、計算の前に修正できます。数え方は面積計算（Tromp-Taylor）で、後手の白にはコミ6.5目または7.5目が与えられます。",
+    "how1": "盤上の交点をクリックして石を置きます。呼吸点（ダメ）がなくなった石や石のグループは取られます。良い手がないときはパスし、両者が続けてパスすると終局です。死に石の候補が表示されるので、計算の前に修正できます。数え方は面積計算（中国ルール）か地計算（日本ルール）を選べ、後手の白にはコミ6.5目または7.5目が与えられます。",
     "botTitle": "GO Coreについて",
     "bot1": "GO Coreは自己対局によってゼロから学習した囲碁AIです。ニューラルネットワークとモンテカルロ木探索（MCTS）を組み合わせ、WebAssemblyによってあなたのブラウザの中で計算するため、サーバーは不要です。難易度と黒番・白番を選べます。",
-    "pass": "パス"
+    "pass": "パス",
+    "scoring": "計算方法",
+    "area": "面積（中国）",
+    "territory": "地（日本）"
   },
   "ko": {
     "langName": "한국어",
@@ -190,7 +202,7 @@ export const TEXT = {
     "ogLine1": "9줄 바둑",
     "ogLine2": "AI와 무료 대국 (브라우저)",
     "title": "GO Core와 바둑 두기",
-    "subtitle": "9줄 바둑판 · 면적 계가(Tromp-Taylor) · 덤은 새 대국부터 적용",
+    "subtitle": "9줄 바둑판 · 면적 계가 또는 집 계가 · 덤과 계가 방식은 새 대국부터 적용",
     "color": "내 돌",
     "black": "흑 (선수)",
     "blackShort": "흑",
@@ -221,10 +233,13 @@ export const TEXT = {
     "aboutTitle": "바둑이란?",
     "about1": "바둑은 두 사람이 번갈아 흑돌과 백돌을 놓아 상대보다 더 많은 집을 차지하는 보드게임입니다. 이 페이지에서는 9줄 바둑판에서 GO Core와 무료로 대국할 수 있습니다. 회원가입이나 설치 없이 컴퓨터와 휴대폰에서 즐길 수 있습니다.",
     "howTitle": "두는 방법",
-    "how1": "바둑판의 교차점을 클릭해 돌을 놓습니다. 활로가 모두 막힌 돌이나 돌 무리는 따냅니다. 둘 곳이 마땅치 않으면 패스하고, 양쪽이 연속으로 패스하면 대국이 끝납니다. 죽은 돌 후보가 표시되며 계가 전에 고칠 수 있습니다. 면적 계가(Tromp-Taylor)를 사용하며, 후수인 백은 덤 6.5집 또는 7.5집을 받습니다.",
+    "how1": "바둑판의 교차점을 클릭해 돌을 놓습니다. 활로가 모두 막힌 돌이나 돌 무리는 따냅니다. 둘 곳이 마땅치 않으면 패스하고, 양쪽이 연속으로 패스하면 대국이 끝납니다. 죽은 돌 후보가 표시되며 계가 전에 고칠 수 있습니다. 면적 계가(중국식)와 집 계가(일본식) 중에서 고를 수 있으며, 후수인 백은 덤 6.5집 또는 7.5집을 받습니다.",
     "botTitle": "GO Core 소개",
     "bot1": "GO Core는 자기 대국으로 처음부터 학습한 바둑 AI입니다. 신경망과 몬테카를로 트리 탐색(MCTS)을 함께 사용하며, WebAssembly로 여러분의 브라우저 안에서 직접 계산하므로 서버가 필요 없습니다. 난이도와 흑·백을 고를 수 있습니다.",
-    "pass": "패스"
+    "pass": "패스",
+    "scoring": "계가",
+    "area": "면적 (중국식)",
+    "territory": "집 (일본식)"
   },
   "es": {
     "langName": "Español",
@@ -235,7 +250,7 @@ export const TEXT = {
     "ogLine1": "Juega al Go 9×9",
     "ogLine2": "contra una IA, gratis en el navegador",
     "title": "Juega al Go contra GO Core",
-    "subtitle": "Tablero 9×9 · puntuación por área (Tromp-Taylor) · el komi se aplica desde la nueva partida",
+    "subtitle": "Tablero 9×9 · puntuación por área o por territorio · el komi y la puntuación se aplican desde la nueva partida",
     "color": "Tu color",
     "black": "Negras (empiezan)",
     "blackShort": "Negras",
@@ -266,10 +281,13 @@ export const TEXT = {
     "aboutTitle": "¿Qué es el Go?",
     "about1": "El Go (Baduk, Weiqi) es un juego de tablero en el que dos jugadores colocan por turnos piedras negras y blancas para rodear más territorio que el rival. En esta página puedes jugar al Go en un tablero de 9×9 contra GO Core gratis: sin registro ni instalación, en el ordenador o en el móvil.",
     "howTitle": "Cómo se juega",
-    "how1": "Haz clic en una intersección para colocar una piedra. Una piedra o un grupo sin libertades es capturado. Pasa cuando no tengas una buena jugada; dos pases seguidos terminan la partida. La página propone qué piedras están muertas y puedes corregirlo antes de contar. Se cuenta por área (Tromp-Taylor) y las blancas reciben un komi de 6,5 o 7,5 puntos por jugar en segundo lugar.",
+    "how1": "Haz clic en una intersección para colocar una piedra. Una piedra o un grupo sin libertades es capturado. Pasa cuando no tengas una buena jugada; dos pases seguidos terminan la partida. La página propone qué piedras están muertas y puedes corregirlo antes de contar. Puedes contar por área (reglas chinas) o por territorio (reglas japonesas), y las blancas reciben un komi de 6,5 o 7,5 puntos por jugar en segundo lugar.",
     "botTitle": "Sobre el bot GO Core",
     "bot1": "GO Core es un bot de Go entrenado desde cero jugando contra sí mismo. Combina una red neuronal con búsqueda en árbol Monte Carlo (MCTS) y piensa dentro de tu propio navegador mediante WebAssembly, sin servidor. Elige fácil, medio o difícil, y juega con negras o blancas.",
-    "pass": "Pasar"
+    "pass": "Pasar",
+    "scoring": "Puntuación",
+    "area": "Área (china)",
+    "territory": "Territorio (japonesa)"
   },
   "pt": {
     "langName": "Português",
@@ -280,7 +298,7 @@ export const TEXT = {
     "ogLine1": "Jogue Go 9×9",
     "ogLine2": "contra uma IA, grátis no navegador",
     "title": "Jogue Go contra o GO Core",
-    "subtitle": "Tabuleiro 9×9 · contagem por área (Tromp-Taylor) · o komi vale a partir da nova partida",
+    "subtitle": "Tabuleiro 9×9 · contagem por área ou por território · o komi e a contagem valem a partir da nova partida",
     "color": "Sua cor",
     "black": "Pretas (começam)",
     "blackShort": "Pretas",
@@ -311,10 +329,13 @@ export const TEXT = {
     "aboutTitle": "O que é Go?",
     "about1": "Go (Baduk, Weiqi) é um jogo de tabuleiro em que dois jogadores colocam pedras pretas e brancas alternadamente para cercar mais território que o adversário. Nesta página você joga Go num tabuleiro 9×9 contra o GO Core de graça: sem cadastro e sem instalar nada, no computador ou no celular.",
     "howTitle": "Como jogar",
-    "how1": "Clique numa interseção para colocar uma pedra. Uma pedra ou grupo sem liberdades é capturado. Passe quando não tiver um bom lance; dois passes seguidos encerram a partida. A página sugere quais pedras estão mortas e você pode corrigir antes de contar. A contagem é por área (Tromp-Taylor), e as brancas recebem komi de 6,5 ou 7,5 pontos por jogarem em segundo.",
+    "how1": "Clique numa interseção para colocar uma pedra. Uma pedra ou grupo sem liberdades é capturado. Passe quando não tiver um bom lance; dois passes seguidos encerram a partida. A página sugere quais pedras estão mortas e você pode corrigir antes de contar. Você escolhe a contagem por área (regras chinesas) ou por território (regras japonesas), e as brancas recebem komi de 6,5 ou 7,5 pontos por jogarem em segundo.",
     "botTitle": "Sobre o bot GO Core",
     "bot1": "GO Core é um bot de Go treinado do zero jogando contra si mesmo. Ele combina uma rede neural com busca em árvore Monte Carlo (MCTS) e pensa dentro do seu próprio navegador via WebAssembly, sem servidor. Escolha fácil, médio ou difícil e jogue de pretas ou brancas.",
-    "pass": "Passar"
+    "pass": "Passar",
+    "scoring": "Contagem",
+    "area": "Área (chinesa)",
+    "territory": "Território (japonesa)"
   },
   "fr": {
     "langName": "Français",
@@ -325,7 +346,7 @@ export const TEXT = {
     "ogLine1": "Jouer au go 9×9",
     "ogLine2": "contre une IA, gratuit dans le navigateur",
     "title": "Jouer au go contre GO Core",
-    "subtitle": "Goban 9×9 · décompte par zone (Tromp-Taylor) · le komi s'applique à la nouvelle partie",
+    "subtitle": "Goban 9×9 · décompte par zone ou par territoire · le komi et le décompte s'appliquent à la nouvelle partie",
     "color": "Votre couleur",
     "black": "Noir (commence)",
     "blackShort": "Noir",
@@ -356,10 +377,13 @@ export const TEXT = {
     "aboutTitle": "Qu'est-ce que le go ?",
     "about1": "Le go (baduk, weiqi) est un jeu de plateau où deux joueurs posent à tour de rôle des pierres noires et blanches pour entourer plus de territoire que l'adversaire. Sur cette page, vous pouvez jouer au go sur un goban 9×9 contre GO Core gratuitement : sans inscription ni installation, sur ordinateur ou sur mobile.",
     "howTitle": "Comment jouer",
-    "how1": "Cliquez sur une intersection pour poser une pierre. Une pierre ou un groupe sans liberté est capturé. Passez quand vous n'avez pas de bon coup ; deux passes de suite terminent la partie. La page propose les pierres mortes et vous pouvez corriger avant de compter. Le décompte se fait par zone (Tromp-Taylor) et Blanc reçoit un komi de 6,5 ou 7,5 points pour jouer en second.",
+    "how1": "Cliquez sur une intersection pour poser une pierre. Une pierre ou un groupe sans liberté est capturé. Passez quand vous n'avez pas de bon coup ; deux passes de suite terminent la partie. La page propose les pierres mortes et vous pouvez corriger avant de compter. Vous choisissez le décompte par zone (règles chinoises) ou par territoire (règles japonaises), et Blanc reçoit un komi de 6,5 ou 7,5 points pour jouer en second.",
     "botTitle": "À propos du bot GO Core",
     "bot1": "GO Core est un bot de go entraîné à partir de zéro en jouant contre lui-même. Il associe un réseau de neurones à une recherche arborescente Monte-Carlo (MCTS) et calcule directement dans votre navigateur grâce à WebAssembly, sans serveur. Choisissez facile, moyen ou difficile, et jouez Noir ou Blanc.",
-    "pass": "Passer"
+    "pass": "Passer",
+    "scoring": "Décompte",
+    "area": "Zone (chinois)",
+    "territory": "Territoire (japonais)"
   },
   "de": {
     "langName": "Deutsch",
@@ -370,7 +394,7 @@ export const TEXT = {
     "ogLine1": "Go auf 9×9 spielen",
     "ogLine2": "gegen eine KI, kostenlos im Browser",
     "title": "Go gegen GO Core spielen",
-    "subtitle": "9×9-Brett · Flächenzählung (Tromp-Taylor) · Komi gilt ab der neuen Partie",
+    "subtitle": "9×9-Brett · Flächen- oder Gebietszählung · Komi und Zählweise gelten ab der neuen Partie",
     "color": "Deine Farbe",
     "black": "Schwarz (beginnt)",
     "blackShort": "Schwarz",
@@ -401,10 +425,13 @@ export const TEXT = {
     "aboutTitle": "Was ist Go?",
     "about1": "Go (Baduk, Weiqi) ist ein Brettspiel, bei dem zwei Spieler abwechselnd schwarze und weiße Steine setzen, um mehr Gebiet als der Gegner zu umschließen. Auf dieser Seite kannst du Go auf einem 9×9-Brett kostenlos gegen GO Core spielen: ohne Anmeldung und ohne Installation, am Computer oder am Handy.",
     "howTitle": "So wird gespielt",
-    "how1": "Klicke auf einen Schnittpunkt, um einen Stein zu setzen. Ein Stein oder eine Gruppe ohne Freiheiten wird geschlagen. Passe, wenn du keinen guten Zug hast; zweimal Passen hintereinander beendet die Partie. Die Seite schlägt tote Steine vor, und du kannst das vor dem Zählen korrigieren. Gezählt wird nach Fläche (Tromp-Taylor), und Weiß erhält für den Nachzug ein Komi von 6,5 oder 7,5 Punkten.",
+    "how1": "Klicke auf einen Schnittpunkt, um einen Stein zu setzen. Ein Stein oder eine Gruppe ohne Freiheiten wird geschlagen. Passe, wenn du keinen guten Zug hast; zweimal Passen hintereinander beendet die Partie. Die Seite schlägt tote Steine vor, und du kannst das vor dem Zählen korrigieren. Gezählt wird wahlweise nach Fläche (chinesische Regeln) oder nach Gebiet (japanische Regeln), und Weiß erhält für den Nachzug ein Komi von 6,5 oder 7,5 Punkten.",
     "botTitle": "Über den Bot GO Core",
     "bot1": "GO Core ist ein Go-Bot, der von Grund auf durch Spiele gegen sich selbst trainiert wurde. Er verbindet ein neuronales Netz mit Monte-Carlo-Baumsuche (MCTS) und rechnet per WebAssembly direkt in deinem Browser, ohne Server. Wähle leicht, mittel oder schwer und spiele Schwarz oder Weiß.",
-    "pass": "Passen"
+    "pass": "Passen",
+    "scoring": "Zählung",
+    "area": "Fläche (chinesisch)",
+    "territory": "Gebiet (japanisch)"
   },
   "ru": {
     "langName": "Русский",
@@ -415,7 +442,7 @@ export const TEXT = {
     "ogLine1": "Играть в го 9×9",
     "ogLine2": "против ИИ, бесплатно в браузере",
     "title": "Играть в го с GO Core",
-    "subtitle": "Доска 9×9 · подсчёт по площади (Tromp-Taylor) · коми действует с новой партии",
+    "subtitle": "Доска 9×9 · подсчёт по площади или по территории · коми и способ подсчёта действуют с новой партии",
     "color": "Ваш цвет",
     "black": "Чёрные (ходят первыми)",
     "blackShort": "Чёрные",
@@ -446,10 +473,13 @@ export const TEXT = {
     "aboutTitle": "Что такое го?",
     "about1": "Го (бадук, вэйци) — настольная игра, в которой двое игроков по очереди ставят чёрные и белые камни, стараясь окружить больше территории, чем соперник. На этой странице можно бесплатно сыграть в го на доске 9×9 против GO Core: без регистрации и установки, на компьютере или телефоне.",
     "howTitle": "Как играть",
-    "how1": "Нажмите на пересечение линий, чтобы поставить камень. Камень или группа без свободных пунктов рядом (дамэ) снимается с доски. Пасуйте, если нет хорошего хода; два паса подряд завершают партию. Страница предлагает мёртвые камни, и вы можете исправить это перед подсчётом. Подсчёт ведётся по площади (Tromp-Taylor), белые получают коми 6,5 или 7,5 очка за второй ход.",
+    "how1": "Нажмите на пересечение линий, чтобы поставить камень. Камень или группа без свободных пунктов рядом (дамэ) снимается с доски. Пасуйте, если нет хорошего хода; два паса подряд завершают партию. Страница предлагает мёртвые камни, и вы можете исправить это перед подсчётом. Подсчёт — по площади (китайские правила) или по территории (японские правила), на ваш выбор; белые получают коми 6,5 или 7,5 очка за второй ход.",
     "botTitle": "О боте GO Core",
     "bot1": "GO Core — бот для го, обученный с нуля игрой против самого себя. Он сочетает нейронную сеть с поиском по дереву Монте-Карло (MCTS) и считает прямо в вашем браузере через WebAssembly, без сервера. Выберите лёгкий, средний или сложный уровень и играйте чёрными или белыми.",
-    "pass": "Пас"
+    "pass": "Пас",
+    "scoring": "Подсчёт",
+    "area": "Площадь (китайский)",
+    "territory": "Территория (японский)"
   },
   "vi": {
     "langName": "Tiếng Việt",
@@ -460,7 +490,7 @@ export const TEXT = {
     "ogLine1": "Chơi cờ vây 9×9",
     "ogLine2": "với AI, miễn phí trên trình duyệt",
     "title": "Chơi cờ vây với GO Core",
-    "subtitle": "Bàn 9×9 · tính điểm theo diện tích (Tromp-Taylor) · komi áp dụng từ ván mới",
+    "subtitle": "Bàn 9×9 · tính điểm theo diện tích hoặc lãnh thổ · komi và cách tính áp dụng từ ván mới",
     "color": "Màu của bạn",
     "black": "Đen (đi trước)",
     "blackShort": "Đen",
@@ -491,9 +521,12 @@ export const TEXT = {
     "aboutTitle": "Cờ vây là gì?",
     "about1": "Cờ vây (Go, Baduk, Weiqi) là trò chơi trên bàn cờ, hai người lần lượt đặt quân đen và trắng để vây được nhiều đất hơn đối thủ. Trên trang này bạn có thể chơi cờ vây trên bàn 9×9 với GO Core miễn phí: không cần đăng ký hay cài đặt, trên máy tính hoặc điện thoại.",
     "howTitle": "Cách chơi",
-    "how1": "Bấm vào một giao điểm để đặt quân. Quân hoặc nhóm quân không còn khí sẽ bị bắt. Bỏ lượt khi không có nước hay; hai lần bỏ lượt liên tiếp kết thúc ván. Trang sẽ đề xuất quân chết và bạn có thể sửa trước khi tính điểm. Tính điểm theo diện tích (Tromp-Taylor), bên Trắng được komi 6,5 hoặc 7,5 điểm vì đi sau.",
+    "how1": "Bấm vào một giao điểm để đặt quân. Quân hoặc nhóm quân không còn khí sẽ bị bắt. Bỏ lượt khi không có nước hay; hai lần bỏ lượt liên tiếp kết thúc ván. Trang sẽ đề xuất quân chết và bạn có thể sửa trước khi tính điểm. Bạn chọn tính điểm theo diện tích (luật Trung Quốc) hoặc theo lãnh thổ (luật Nhật Bản); bên Trắng được komi 6,5 hoặc 7,5 điểm vì đi sau.",
     "botTitle": "Về bot GO Core",
     "bot1": "GO Core là bot cờ vây tự học từ con số không bằng cách tự chơi với chính nó. Bot kết hợp mạng nơ-ron với tìm kiếm cây Monte Carlo (MCTS) và tính toán ngay trong trình duyệt của bạn qua WebAssembly, không cần máy chủ. Chọn dễ, vừa hoặc khó và cầm quân Đen hoặc Trắng.",
-    "pass": "Bỏ lượt"
+    "pass": "Bỏ lượt",
+    "scoring": "Tính điểm",
+    "area": "Diện tích (Trung Quốc)",
+    "territory": "Lãnh thổ (Nhật Bản)"
   }
 };

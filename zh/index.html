@@ -31,13 +31,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/zh/", "description": "与从零开始训练的围棋 AI 对弈 9×9，在浏览器中免费运行，无需注册。", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "zh-Hans", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">与 GO Core 下围棋</h1>
-    <p class="sub" data-t="subtitle">9×9 棋盘 · 数子法（Tromp-Taylor） · 贴目从新对局开始生效</p>
+    <p class="sub" data-t="subtitle">9×9 棋盘 · 数子法或数目法 · 贴目和计分方式从新对局开始生效</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/" selected>简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">计分</span>
+        <select id="scoring"><option value="area" data-t="area">数子（中国）</option><option value="territory" data-t="territory">数目（日本）</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">新对局</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">什么是围棋？</h2>
       <p data-t="about1">围棋是两人轮流在棋盘上放置黑白棋子、以围取比对方更多地盘为目标的棋类游戏。在本页你可以免费在 9×9 棋盘上与 GO Core 对弈，无需注册或安装，电脑和手机都能玩。</p>
       <h2 data-t="howTitle">怎么下</h2>
-      <p data-t="how1">点击棋盘上的交叉点落子。没有气的棋子或棋块会被提走。没有好棋时可以停一手；双方连续停一手时对局结束。系统会提示哪些是死子，你可以在数子前修改。采用数子法（Tromp-Taylor），白棋因后行获得 6.5 或 7.5 目贴目。</p>
+      <p data-t="how1">点击棋盘上的交叉点落子。没有气的棋子或棋块会被提走。没有好棋时可以停一手；双方连续停一手时对局结束。系统会提示哪些是死子，你可以在数子前修改。可选择数子法（中国规则）或数目法（日本规则），白棋因后行获得 6.5 或 7.5 目贴目。</p>
       <h2 data-t="botTitle">关于 GO Core</h2>
       <p data-t="bot1">GO Core 是一个通过自我对弈从零开始训练的围棋 AI，结合神经网络与蒙特卡洛树搜索（MCTS），通过 WebAssembly 直接在你的浏览器中计算，无需服务器。可选择简单、中等或困难，执黑或执白。</p>
     </section>

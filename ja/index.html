@@ -31,13 +31,13 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/ja/", "description": "ゼロから学習した囲碁AIと9路盤で対局。ブラウザで無料、登録不要。", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">GO Coreと囲碁を打つ</h1>
-    <p class="sub" data-t="subtitle">9路盤 · 面積計算（Tromp-Taylor） · コミは新しい対局から反映</p>
+    <p class="sub" data-t="subtitle">9路盤 · 面積計算または地計算 · コミと計算方法は新しい対局から反映</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/" selected>日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">計算方法</span>
+        <select id="scoring"><option value="area" data-t="area">面積（中国）</option><option value="territory" data-t="territory">地（日本）</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">新しい対局</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">囲碁とは</h2>
       <p data-t="about1">囲碁は、二人が交互に黒と白の石を盤上に置き、相手より多くの地を囲むことを目指すボードゲームです。このページでは、9路盤でGO Coreと無料で対局できます。登録もインストールも不要で、パソコンでもスマホでも遊べます。</p>
       <h2 data-t="howTitle">遊び方</h2>
-      <p data-t="how1">盤上の交点をクリックして石を置きます。呼吸点（ダメ）がなくなった石や石のグループは取られます。良い手がないときはパスし、両者が続けてパスすると終局です。死に石の候補が表示されるので、計算の前に修正できます。数え方は面積計算（Tromp-Taylor）で、後手の白にはコミ6.5目または7.5目が与えられます。</p>
+      <p data-t="how1">盤上の交点をクリックして石を置きます。呼吸点（ダメ）がなくなった石や石のグループは取られます。良い手がないときはパスし、両者が続けてパスすると終局です。死に石の候補が表示されるので、計算の前に修正できます。数え方は面積計算（中国ルール）か地計算（日本ルール）を選べ、後手の白にはコミ6.5目または7.5目が与えられます。</p>
       <h2 data-t="botTitle">GO Coreについて</h2>
       <p data-t="bot1">GO Coreは自己対局によってゼロから学習した囲碁AIです。ニューラルネットワークとモンテカルロ木探索（MCTS）を組み合わせ、WebAssemblyによってあなたのブラウザの中で計算するため、サーバーは不要です。難易度と黒番・白番を選べます。</p>
     </section>

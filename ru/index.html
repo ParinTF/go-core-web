@@ -31,13 +31,13 @@
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/ru/", "description": "Го 9×9 против бота, обученного с нуля. Бесплатно в браузере, без регистрации.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "ru", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">Играть в го с GO Core</h1>
-    <p class="sub" data-t="subtitle">Доска 9×9 · подсчёт по площади (Tromp-Taylor) · коми действует с новой партии</p>
+    <p class="sub" data-t="subtitle">Доска 9×9 · подсчёт по площади или по территории · коми и способ подсчёта действуют с новой партии</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/" selected>Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">Подсчёт</span>
+        <select id="scoring"><option value="area" data-t="area">Площадь (китайский)</option><option value="territory" data-t="territory">Территория (японский)</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">Новая партия</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">Что такое го?</h2>
       <p data-t="about1">Го (бадук, вэйци) — настольная игра, в которой двое игроков по очереди ставят чёрные и белые камни, стараясь окружить больше территории, чем соперник. На этой странице можно бесплатно сыграть в го на доске 9×9 против GO Core: без регистрации и установки, на компьютере или телефоне.</p>
       <h2 data-t="howTitle">Как играть</h2>
-      <p data-t="how1">Нажмите на пересечение линий, чтобы поставить камень. Камень или группа без свободных пунктов рядом (дамэ) снимается с доски. Пасуйте, если нет хорошего хода; два паса подряд завершают партию. Страница предлагает мёртвые камни, и вы можете исправить это перед подсчётом. Подсчёт ведётся по площади (Tromp-Taylor), белые получают коми 6,5 или 7,5 очка за второй ход.</p>
+      <p data-t="how1">Нажмите на пересечение линий, чтобы поставить камень. Камень или группа без свободных пунктов рядом (дамэ) снимается с доски. Пасуйте, если нет хорошего хода; два паса подряд завершают партию. Страница предлагает мёртвые камни, и вы можете исправить это перед подсчётом. Подсчёт — по площади (китайские правила) или по территории (японские правила), на ваш выбор; белые получают коми 6,5 или 7,5 очка за второй ход.</p>
       <h2 data-t="botTitle">О боте GO Core</h2>
       <p data-t="bot1">GO Core — бот для го, обученный с нуля игрой против самого себя. Он сочетает нейронную сеть с поиском по дереву Монте-Карло (MCTS) и считает прямо в вашем браузере через WebAssembly, без сервера. Выберите лёгкий, средний или сложный уровень и играйте чёрными или белыми.</p>
     </section>

@@ -30,13 +30,13 @@
   <meta property="og:locale" content="th_TH">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/", "description": "หมากล้อม (โกะ) 9×9 กับบอทที่ฝึกจากศูนย์ เล่นฟรีในเบราว์เซอร์ ไม่ต้องสมัคร", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "th", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">เล่นหมากล้อมกับ GO Core</h1>
-    <p class="sub" data-t="subtitle">กระดาน 9×9 · นับแบบพื้นที่ (Tromp-Taylor) · komi มีผลเมื่อกดเริ่มใหม่</p>
+    <p class="sub" data-t="subtitle">กระดาน 9×9 · นับแบบพื้นที่หรืออาณาเขต · komi และวิธีนับมีผลเมื่อกดเริ่มใหม่</p>
     <select id="lang" aria-label="Language"><option value="./" selected>ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -54,6 +54,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">การนับแต้ม</span>
+        <select id="scoring"><option value="area" data-t="area">พื้นที่ (จีน)</option><option value="territory" data-t="territory">อาณาเขต (ญี่ปุ่น)</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">เริ่มใหม่</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -70,7 +73,7 @@
       <h2 data-t="aboutTitle">หมากล้อมคืออะไร</h2>
       <p data-t="about1">หมากล้อม (โกะ, Go, Baduk, Weiqi) เป็นเกมกระดานที่สองฝ่ายผลัดกันวางหมากดำและขาว เพื่อล้อมพื้นที่ให้ได้มากกว่าคู่แข่ง หน้านี้ให้คุณเล่นหมากล้อมบนกระดาน 9×9 กับ GO Core ได้ฟรี ไม่ต้องสมัครสมาชิกหรือติดตั้งโปรแกรม เล่นได้ทั้งบนคอมพิวเตอร์และมือถือ</p>
       <h2 data-t="howTitle">วิธีเล่น</h2>
-      <p data-t="how1">คลิกจุดตัดบนกระดานเพื่อวางหมาก หมากหรือกลุ่มหมากที่ถูกล้อมจนไม่เหลือช่องหายใจจะถูกจับออก กดผ่านเมื่อไม่มีตาที่ดี เมื่อผ่านติดกันสองครั้งเกมจบ ระบบเสนอหมากที่ตาย คุณแก้ได้ก่อนกดนับคะแนน นับแบบพื้นที่ (Tromp-Taylor) และขาวได้ komi 6.5 หรือ 7.5 แต้มชดเชยที่ดำได้เดินก่อน</p>
+      <p data-t="how1">คลิกจุดตัดบนกระดานเพื่อวางหมาก หมากหรือกลุ่มหมากที่ถูกล้อมจนไม่เหลือช่องหายใจจะถูกจับออก กดผ่านเมื่อไม่มีตาที่ดี เมื่อผ่านติดกันสองครั้งเกมจบ ระบบเสนอหมากที่ตาย คุณแก้ได้ก่อนกดนับคะแนน นับได้ทั้งแบบพื้นที่ (จีน) และแบบอาณาเขต (ญี่ปุ่น) และขาวได้ komi 6.5 หรือ 7.5 แต้มชดเชยที่ดำได้เดินก่อน</p>
       <h2 data-t="botTitle">เกี่ยวกับบอท GO Core</h2>
       <p data-t="bot1">GO Core เป็นบอทหมากล้อมที่ฝึกจากศูนย์ด้วยการเล่นกับตัวเอง ใช้โครงข่ายประสาทเทียมร่วมกับการค้นหาแบบ Monte Carlo Tree Search (MCTS) และคิดในเบราว์เซอร์ของคุณเองผ่าน WebAssembly ไม่ต้องใช้เซิร์ฟเวอร์ เลือกระดับง่าย กลาง หรือยาก และเลือกถือหมากดำหรือขาวได้</p>
     </section>

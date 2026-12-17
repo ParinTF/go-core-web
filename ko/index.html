@@ -31,13 +31,13 @@
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/ko/", "description": "처음부터 스스로 학습한 바둑 AI와 9줄 바둑. 브라우저에서 무료, 가입 불필요.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">GO Core와 바둑 두기</h1>
-    <p class="sub" data-t="subtitle">9줄 바둑판 · 면적 계가(Tromp-Taylor) · 덤은 새 대국부터 적용</p>
+    <p class="sub" data-t="subtitle">9줄 바둑판 · 면적 계가 또는 집 계가 · 덤과 계가 방식은 새 대국부터 적용</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/" selected>한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">계가</span>
+        <select id="scoring"><option value="area" data-t="area">면적 (중국식)</option><option value="territory" data-t="territory">집 (일본식)</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">새 대국</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">바둑이란?</h2>
       <p data-t="about1">바둑은 두 사람이 번갈아 흑돌과 백돌을 놓아 상대보다 더 많은 집을 차지하는 보드게임입니다. 이 페이지에서는 9줄 바둑판에서 GO Core와 무료로 대국할 수 있습니다. 회원가입이나 설치 없이 컴퓨터와 휴대폰에서 즐길 수 있습니다.</p>
       <h2 data-t="howTitle">두는 방법</h2>
-      <p data-t="how1">바둑판의 교차점을 클릭해 돌을 놓습니다. 활로가 모두 막힌 돌이나 돌 무리는 따냅니다. 둘 곳이 마땅치 않으면 패스하고, 양쪽이 연속으로 패스하면 대국이 끝납니다. 죽은 돌 후보가 표시되며 계가 전에 고칠 수 있습니다. 면적 계가(Tromp-Taylor)를 사용하며, 후수인 백은 덤 6.5집 또는 7.5집을 받습니다.</p>
+      <p data-t="how1">바둑판의 교차점을 클릭해 돌을 놓습니다. 활로가 모두 막힌 돌이나 돌 무리는 따냅니다. 둘 곳이 마땅치 않으면 패스하고, 양쪽이 연속으로 패스하면 대국이 끝납니다. 죽은 돌 후보가 표시되며 계가 전에 고칠 수 있습니다. 면적 계가(중국식)와 집 계가(일본식) 중에서 고를 수 있으며, 후수인 백은 덤 6.5집 또는 7.5집을 받습니다.</p>
       <h2 data-t="botTitle">GO Core 소개</h2>
       <p data-t="bot1">GO Core는 자기 대국으로 처음부터 학습한 바둑 AI입니다. 신경망과 몬테카를로 트리 탐색(MCTS)을 함께 사용하며, WebAssembly로 여러분의 브라우저 안에서 직접 계산하므로 서버가 필요 없습니다. 난이도와 흑·백을 고를 수 있습니다.</p>
     </section>

@@ -1,5 +1,5 @@
 // Module worker: owns the engine and the game, so bot searches never block the page.
-import { loadEngine } from "./engine.js?v=e72d55aedb34";
+import { loadEngine } from "./engine.js?v=6b32617be8c9";
 
 let engine = null;
 let version = null;
@@ -14,9 +14,9 @@ async function init() {
   };
   let wasm, model;
   [wasm, model, version] = await Promise.all([
-    get("engine.wasm?v=e72d55aedb34").then((r) => r.arrayBuffer()),
-    get("v25.gcnn?v=e72d55aedb34").then((r) => r.arrayBuffer()),
-    get("version.json?v=e72d55aedb34").then((r) => r.json()),
+    get("engine.wasm?v=6b32617be8c9").then((r) => r.arrayBuffer()),
+    get("v25.gcnn?v=6b32617be8c9").then((r) => r.arrayBuffer()),
+    get("version.json?v=6b32617be8c9").then((r) => r.json()),
   ]);
   const sha = hex(await crypto.subtle.digest("SHA-256", model));
   if (sha !== version.model_sha256) throw new Error("model checksum mismatch");
@@ -39,7 +39,7 @@ function handle(msg) {
     case "review":
       return { id, type: "dead", dead: engine.suggestDead() };
     case "score":
-      return { id, type: "score", blackMinusWhite: engine.score(msg.dead) };
+      return { id, type: "score", blackMinusWhite: engine.score(msg.dead), territory: engine.scoreTerritory(msg.dead) };
     default:
       return { id, type: "error", reason: `unknown request ${msg.type}` };
   }

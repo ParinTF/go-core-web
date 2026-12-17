@@ -50,5 +50,9 @@ export async function loadEngine(wasmBytes, modelBytes) {
       bytes(deadBuf, 81).set(dead.map((d) => (d ? 1 : 0)));
       return x.score(deadBuf);
     },
+    scoreTerritory(dead) {
+      bytes(deadBuf, 81).set(dead.map((d) => (d ? 1 : 0)));
+      return x.score_territory(deadBuf);
+    },
   };
 }

@@ -31,13 +31,13 @@
   <meta property="og:locale" content="vi_VN">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/vi/", "description": "Cờ vây 9×9 với bot tự học từ con số không. Miễn phí trên trình duyệt, không cần đăng ký.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "vi", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">Chơi cờ vây với GO Core</h1>
-    <p class="sub" data-t="subtitle">Bàn 9×9 · tính điểm theo diện tích (Tromp-Taylor) · komi áp dụng từ ván mới</p>
+    <p class="sub" data-t="subtitle">Bàn 9×9 · tính điểm theo diện tích hoặc lãnh thổ · komi và cách tính áp dụng từ ván mới</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/">Deutsch</option><option value="ru/">Русский</option><option value="vi/" selected>Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">Tính điểm</span>
+        <select id="scoring"><option value="area" data-t="area">Diện tích (Trung Quốc)</option><option value="territory" data-t="territory">Lãnh thổ (Nhật Bản)</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">Ván mới</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">Cờ vây là gì?</h2>
       <p data-t="about1">Cờ vây (Go, Baduk, Weiqi) là trò chơi trên bàn cờ, hai người lần lượt đặt quân đen và trắng để vây được nhiều đất hơn đối thủ. Trên trang này bạn có thể chơi cờ vây trên bàn 9×9 với GO Core miễn phí: không cần đăng ký hay cài đặt, trên máy tính hoặc điện thoại.</p>
       <h2 data-t="howTitle">Cách chơi</h2>
-      <p data-t="how1">Bấm vào một giao điểm để đặt quân. Quân hoặc nhóm quân không còn khí sẽ bị bắt. Bỏ lượt khi không có nước hay; hai lần bỏ lượt liên tiếp kết thúc ván. Trang sẽ đề xuất quân chết và bạn có thể sửa trước khi tính điểm. Tính điểm theo diện tích (Tromp-Taylor), bên Trắng được komi 6,5 hoặc 7,5 điểm vì đi sau.</p>
+      <p data-t="how1">Bấm vào một giao điểm để đặt quân. Quân hoặc nhóm quân không còn khí sẽ bị bắt. Bỏ lượt khi không có nước hay; hai lần bỏ lượt liên tiếp kết thúc ván. Trang sẽ đề xuất quân chết và bạn có thể sửa trước khi tính điểm. Bạn chọn tính điểm theo diện tích (luật Trung Quốc) hoặc theo lãnh thổ (luật Nhật Bản); bên Trắng được komi 6,5 hoặc 7,5 điểm vì đi sau.</p>
       <h2 data-t="botTitle">Về bot GO Core</h2>
       <p data-t="bot1">GO Core là bot cờ vây tự học từ con số không bằng cách tự chơi với chính nó. Bot kết hợp mạng nơ-ron với tìm kiếm cây Monte Carlo (MCTS) và tính toán ngay trong trình duyệt của bạn qua WebAssembly, không cần máy chủ. Chọn dễ, vừa hoặc khó và cầm quân Đen hoặc Trắng.</p>
     </section>

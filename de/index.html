@@ -31,13 +31,13 @@
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GO Core", "url": "https://parintf.github.io/go-core-web/de/", "description": "9×9-Go gegen einen von Grund auf trainierten Bot. Kostenlos im Browser, ohne Anmeldung.", "applicationCategory": "GameApplication", "genre": "Board game", "operatingSystem": "Any (web browser)", "inLanguage": "de", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <link rel="stylesheet" href="style.css?v=e72d55aedb34">
-  <script type="module" src="app.js?v=e72d55aedb34"></script>
+  <link rel="stylesheet" href="style.css?v=6b32617be8c9">
+  <script type="module" src="app.js?v=6b32617be8c9"></script>
 </head>
 <body>
   <header>
     <h1 data-t="title">Go gegen GO Core spielen</h1>
-    <p class="sub" data-t="subtitle">9×9-Brett · Flächenzählung (Tromp-Taylor) · Komi gilt ab der neuen Partie</p>
+    <p class="sub" data-t="subtitle">9×9-Brett · Flächen- oder Gebietszählung · Komi und Zählweise gelten ab der neuen Partie</p>
     <select id="lang" aria-label="Language"><option value="./">ไทย</option><option value="en/">English</option><option value="zh/">简体中文</option><option value="ja/">日本語</option><option value="ko/">한국어</option><option value="es/">Español</option><option value="pt/">Português</option><option value="fr/">Français</option><option value="de/" selected>Deutsch</option><option value="ru/">Русский</option><option value="vi/">Tiếng Việt</option></select>
   </header>
   <main>
@@ -55,6 +55,9 @@
       <label>komi
         <select id="komi"><option value="6.5">6.5</option><option value="7.5">7.5</option></select>
       </label>
+      <label><span data-t="scoring">Zählung</span>
+        <select id="scoring"><option value="area" data-t="area">Fläche (chinesisch)</option><option value="territory" data-t="territory">Gebiet (japanisch)</option></select>
+      </label>
       <button id="new" type="button" data-t="newGame">Neue Partie</button>
     </section>
     <svg id="board" viewBox="0 0 10 10" role="grid" aria-label="Go board"></svg>
@@ -71,7 +74,7 @@
       <h2 data-t="aboutTitle">Was ist Go?</h2>
       <p data-t="about1">Go (Baduk, Weiqi) ist ein Brettspiel, bei dem zwei Spieler abwechselnd schwarze und weiße Steine setzen, um mehr Gebiet als der Gegner zu umschließen. Auf dieser Seite kannst du Go auf einem 9×9-Brett kostenlos gegen GO Core spielen: ohne Anmeldung und ohne Installation, am Computer oder am Handy.</p>
       <h2 data-t="howTitle">So wird gespielt</h2>
-      <p data-t="how1">Klicke auf einen Schnittpunkt, um einen Stein zu setzen. Ein Stein oder eine Gruppe ohne Freiheiten wird geschlagen. Passe, wenn du keinen guten Zug hast; zweimal Passen hintereinander beendet die Partie. Die Seite schlägt tote Steine vor, und du kannst das vor dem Zählen korrigieren. Gezählt wird nach Fläche (Tromp-Taylor), und Weiß erhält für den Nachzug ein Komi von 6,5 oder 7,5 Punkten.</p>
+      <p data-t="how1">Klicke auf einen Schnittpunkt, um einen Stein zu setzen. Ein Stein oder eine Gruppe ohne Freiheiten wird geschlagen. Passe, wenn du keinen guten Zug hast; zweimal Passen hintereinander beendet die Partie. Die Seite schlägt tote Steine vor, und du kannst das vor dem Zählen korrigieren. Gezählt wird wahlweise nach Fläche (chinesische Regeln) oder nach Gebiet (japanische Regeln), und Weiß erhält für den Nachzug ein Komi von 6,5 oder 7,5 Punkten.</p>
       <h2 data-t="botTitle">Über den Bot GO Core</h2>
       <p data-t="bot1">GO Core ist ein Go-Bot, der von Grund auf durch Spiele gegen sich selbst trainiert wurde. Er verbindet ein neuronales Netz mit Monte-Carlo-Baumsuche (MCTS) und rechnet per WebAssembly direkt in deinem Browser, ohne Server. Wähle leicht, mittel oder schwer und spiele Schwarz oder Weiß.</p>
     </section>

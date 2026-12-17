@@ -1,7 +1,7 @@
-import { TEXT } from "./i18n.js?v=e72d55aedb34";
-import { acceptReply, PASS } from "./engine.js?v=e72d55aedb34";
-import { newRecord, addMove, finish as finishRecord, send } from "./record.js?v=e72d55aedb34";
-import { COLLECTOR_URL } from "./config.js?v=e72d55aedb34";
+import { TEXT } from "./i18n.js?v=6b32617be8c9";
+import { acceptReply, PASS } from "./engine.js?v=6b32617be8c9";
+import { newRecord, addMove, finish as finishRecord, send } from "./record.js?v=6b32617be8c9";
+import { COLLECTOR_URL } from "./config.js?v=6b32617be8c9";
 
 const SEED = 42;
 const COLS = "ABCDEFGHJ";
@@ -17,6 +17,7 @@ let waiting = null;    // {id, resolve, reject} of the one request in flight
 let state = null;
 let phase = "loading"; // loading | play | thinking | review | over
 let human = 1;
+let scoring = "area"; // area | territory, fixed at New game like komi
 let dead = null;       // boolean[81] during review
 let status = "loading";
 let detail = "";
@@ -32,7 +33,7 @@ function startWorker() {
   if (worker) worker.terminate();
   if (waiting) waiting.reject(new Error("restarted"));
   waiting = null;
-  worker = new Worker("worker.js?v=e72d55aedb34", { type: "module" });
+  worker = new Worker("worker.js?v=6b32617be8c9", { type: "module" });
   ready = new Promise((resolve, reject) => {
     const fail = (err) => { // a crash after load must not leave the page "thinking" forever
       reject(err);
@@ -81,6 +82,7 @@ async function newGame() {
     }
   }
   const komi = Number($("komi").value);
+  scoring = $("scoring").value;
   state = (await request({ type: "new", komi })).state;
   record = newRecord({ ...modelInfo, level: Number($("level").value), komi, human });
   phase = "play";
@@ -150,10 +152,11 @@ function toggleGroup(point) {
 }
 
 async function countScore() {
-  const diff = (await request({ type: "score", dead })).blackMinusWhite;
+  const reply = await request({ type: "score", dead });
+  finishAndSend("score", reply.blackMinusWhite); // training data stays on area scoring, the bot's rules
+  const diff = scoring === "territory" ? reply.territory : reply.blackMinusWhite;
   const winner = diff > 0 ? 1 : diff < 0 ? 2 : 0;
-  finishAndSend("score", diff);
-  finish(winner ? `${winner === 1 ? "B" : "W"}+${Math.abs(diff)}` : "0", winner);
+  finish(`${winner ? `${winner === 1 ? "B" : "W"}+${Math.abs(diff)}` : "0"} · ${t()[scoring]}`, winner);
 }
 
 function resign() {
